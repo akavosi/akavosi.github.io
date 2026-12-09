@@ -5,12 +5,11 @@
   <meta charset="UTF-8">
 
 
-  <title>An interactive counterexample to greedy-degree — Artin Kavoosi</title>
+  <title>An Interactive Counterexample to Greedy-Degree — Artin Kavoosi</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A four-queen counterexample to greedy-degree, made interactive: two queens tie for the highest degree on the board, yet activating one is provably optimal and the other never fully recovers. Proposition 18 of the S-SQEP paper, live in your browser.">
+  <meta name="description" content="Two maximum-degree queens tie on a four-queen board but have different activation costs. An interactive illustration of Proposition 18.">
   <meta name="theme-color" content="#ffffff">
   <script>/* Theme boot: apply the saved theme before first paint (see themes.js) */(function(){var d=document.documentElement,t,s;try{t=localStorage.getItem("ak-site-theme");s=localStorage.getItem("ak-site-scheme")}catch(e){}if(!/^[a-z0-9-]{1,40}$/.test(t||"")){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tokyo-night":"original";s=t=="original"?"light":"dark"}d.setAttribute("data-theme",t);d.setAttribute("data-scheme",s=="dark"?"dark":"light")})()</script>
-  <link rel="alternate" type="application/rss+xml" title="Artin Kavoosi — Research Notes" href="../feed.xml">
 
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
   <link rel="shortcut icon" type="image/png" href="../../favicon.png">
@@ -104,16 +103,16 @@
       <span class="note-kicker">Companion · Counterexample</span>
 
       <header class="post-article-header">
-        <span class="post-meta">September 2026<span class="series-badge">SQEP series &middot; Part 3</span></span>
-        <h1>An interactive counterexample to greedy-degree</h1>
+        <span class="post-meta">Interactive companion &middot; September 2026<span class="series-badge">SQEP series &middot; Part 3 of 3</span></span>
+        <h1>An Interactive Counterexample to Greedy-Degree</h1>
       </header>
 
       <div class="note-abstract">
         <span class="note-abstract-label">Abstract</span>
-        <p>Two queens tie for the highest degree on a four-queen board. Activating one of them is exactly optimal; activating the other is strictly worse for every kill probability \(p\), even under otherwise-optimal play. Proposition 18 of the main paper proves this in closed form. This post lets you drag \(p\) and watch it happen.</p>
+        <p>Two queens tie for maximum degree on a four-queen board. Activating one is optimal, while activating the other is strictly worse for every kill probability \(p\) in (0,1), even if later decisions are optimal. Proposition 18 gives closed-form costs; vary \(p\) to compare them.</p>
         <div class="note-abstract-tags">
             <span class="tag-pill">Markov Decision Processes</span>
-            <span class="tag-pill">Greedy algorithms</span>
+            <span class="tag-pill">Greedy Algorithms</span>
             <span class="tag-pill">Interactive</span>
           <span class="tag-pill">~3 min read</span>
         </div>
@@ -127,12 +126,7 @@
           <div class="post-article-body">
 
             <p>
-              The <a href="sqep.html">main post</a> shows Adaptive Coverage Greedy (ACG) tracking the exact
-              optimal value \(V^{*}(s_0)\) closely, while a plain greedy-by-degree rule falls further behind as
-              \(p\) drops. That raises a fair question: why isn't "activate whichever queen currently threatens
-              the most others" already optimal? Degree feels like the right signal to chase. Proposition 18
-              answers this with the smallest instance that breaks greedy: four queens, one blocked pair, and a
-              tie in degree that greedy has no way to resolve correctly.
+              The <a href="sqep.html">main post</a> shows that Adaptive Coverage Greedy (ACG) stays close to the exact value \(V^{*}(s_0)\), while greedy-by-degree falls further behind as \(p\) decreases. Why does choosing a queen with the most threatened rivals fail? Proposition 18 isolates the issue in a four-queen configuration: a blocked pair and two maximum-degree queens whose activation costs differ.
             </p>
 
             <p>
@@ -145,16 +139,11 @@
             </p>
 
             <p>
-              There should be, though. Activating \(C\) achieves the true optimum, \(V^{*}(s_0) = 3/p\).
-              Activating \(B\) instead — an equally defensible tie-break under greedy-by-degree — commits you to
-              \(V^{\pi_G}(s_0) = \dfrac{7-3p}{p(2-p)}\), strictly worse for every \(p \in (0,1)\), even granting
-              optimal play from that point on. Two choices, identical under the only signal greedy consults, and
-              one of them is a permanent mistake.
+              The two choices have different consequences. Activating \(C\) achieves the optimum \(V^{*}(s_0) = 3/p\). Activating \(B\), an equally valid greedy-by-degree tie-break, gives \(V^{\pi_G}(s_0) = \dfrac{7-3p}{p(2-p)}\), which is strictly larger for every \(p \in (0,1)\), even with optimal decisions thereafter. The greedy rule has no information with which to distinguish these two choices.
             </p>
 
             <p>
-              The panel below plays out both choices side by side. Drag \(p\); every number on it — the four
-              activation costs, the branch probabilities, both running totals — is live.
+              The panel compares both activations. Adjust \(p\) to update the four activation costs, branch probabilities and expected totals.
             </p>
 
 <div class="prop18-widget">
@@ -223,8 +212,7 @@
   </div>
   <p class="prop18-gap">C beats B by <strong id="gap-val">1.33</strong> expected conflicts at this p &mdash; for every p in (0,1).</p>
   <p class="prop18-caption">
-    Both totals are exact closed-form expected values, not simulation averages — there's no sampling noise
-    hiding in either number.
+    Both totals are exact closed-form expectations rather than simulation averages, so neither contains sampling error.
   </p>
 </div>
 
@@ -271,45 +259,27 @@
 
             <h2>Why the tie breaks the wrong way</h2>
             <p>
-              Follow what happens after each activation. \(B\)'s two kill-neighbors are \(A\) and \(C\);
-              \(C\)'s are \(B\) and \(D\). If \(C\) activates and kills both neighbors, the board is left with
-              only \(A\) and \(C\) — which don't attack each other — so it clears completely, \(\kappa = 0\),
-              done. If \(B\) activates and kills both of its neighbors instead, the board is left with \(B\)
-              and \(D\)... and the \(B\)-\(D\) line is no longer blocked, because the queen that was blocking
-              it, \(C\), is one of the two that just died. Even \(B\)'s best possible roll leaves one conflict
-              standing, resurrected from a pair that used to be safely screened off.
+              Consider the possible outcomes. The kill-neighbors of \(B\) are \(A\) and \(C\), while those of \(C\) are \(B\) and \(D\). If \(C\) eliminates both neighbors, only \(A\) and \(C\) survive. They do not attack one another, so the process terminates with \(\kappa = 0\). If \(B\) instead eliminates both of its neighbors, \(B\) and \(D\) survive, and the \(B\)-\(D\) attack line is no longer blocked because \(C\) has been removed. Even the most successful activation of \(B\) leaves a conflict.
             </p>
             <p>
-              Degree, as greedy computes it, only counts how many queens you can hit on the board right now.
-              It has no way to see that removing \(C\) doesn't just delete two edges — it also switches a
-              third one back on. \(C\) doesn't have this problem: nothing \(C\) can kill was ever screening
-              off some other pair. That asymmetry, invisible to a single number, is the entire counterexample.
+              Greedy degree counts only currently unblocked attack-neighbors. Removing \(C\) can reopen an attack line that was blocked before activation. In contrast, \(C\) can clear the board in one successful activation because none of the neighbors that \(C\) can eliminate is screening another surviving pair. Current degree does not capture this difference.
             </p>
 
             <h2>What to look for</h2>
             <ul>
               <li>
-                Drag \(p\) across the whole range. \(C\) stays strictly ahead of \(B\) throughout — the gap
-                narrows as \(p \to 1\), since both policies converge toward resolving everything in one
-                round, but it never closes.
+                Vary \(p\) across the slider range. \(C\) remains better than \(B\). The gap narrows as \(p \to 1\), but does not vanish: the latter activation leaves an additional conflict even when both attacks succeed.
               </li>
               <li>
-                Compare \(B\) to \(A\) and \(D\): despite tying \(C\) on degree, activating \(B\) still beats
-                both degree-1 options across the slider's whole range. The greedy mistake here is subtle, not
-                catastrophic — it loses only to the one queen it couldn't distinguish itself from.
+                Compare \(B\) with \(A\) and \(D\). Although it ties \(C\) on degree, activating \(B\) beats both degree-1 alternatives across the slider range. The failure of the greedy rule comes from its inability to distinguish the two maximum-degree choices.
               </li>
               <li>
-                Watch the note under \(B\)'s first row. Even the best possible outcome for \(B\) — both
-                neighbors die — is exactly the outcome that reopens \(B\)-\(D\). There's no version of
-                activating \(B\) that clears the board the way activating \(C\) can.
+                Look at the first row for \(B\). Eliminating both neighbors of \(B\) reopens the \(B\)-\(D\) attack line. Thus activating \(B\) cannot clear the board in the way that activating \(C\) can.
               </li>
             </ul>
 
             <p>
-              This board is small on purpose — Proposition 18 only needs the smallest instance that breaks
-              greedy, not a realistic one. But the failure mode it exposes isn't small: any time removing one
-              queen unblocks a line between two others, a rule that only ever looks at current degree has no
-              way to see it coming. That's the gap the main post's Adaptive Coverage Greedy is built to close.
+              This small configuration isolates a structural failure of greedy-by-degree. Removing a queen can uncover an attack between survivors, and current degree alone does not capture that effect. The main note develops Adaptive Coverage Greedy as an alternative to the degree-based rule.
             </p>
 
           </div>
@@ -320,11 +290,11 @@
         <span class="series-nav-label">SQEP Series</span>
         <ol class="series-nav-parts">
           <li><span class="series-part-num">01</span><a href="sqep.html">Overview</a></li>
-          <li><span class="series-part-num">02</span><a href="sqep-interactive.html">Interactive companion</a></li>
-          <li class="is-current"><span class="series-part-num">03</span><span>Counterexample, interactively</span></li>
+          <li><span class="series-part-num">02</span><a href="sqep-interactive.html">Policy simulator</a></li>
+          <li class="is-current"><span class="series-part-num">03</span><span>Greedy-degree counterexample</span></li>
         </ol>
         <div class="series-nav-pager">
-          <a href="sqep-interactive.html">&larr; Previous: Interactive companion</a>
+          <a href="sqep-interactive.html">&larr; Previous: Policy simulator</a>
           <span class="series-nav-none">Next &rarr;</span>
         </div>
       </nav>
@@ -348,12 +318,12 @@
         <h3>Continue reading</h3>
         <div class="note-related-grid">
           <a class="note-related-card" href="sqep.html">
-            <span class="note-related-kicker">Research Note</span>
+            <span class="note-related-kicker">Research note</span>
             <span class="note-related-title">Stochastic Queens Elimination</span>
           </a>
           <a class="note-related-card" href="mdp.html">
-            <span class="note-related-kicker">Seminar Note</span>
-            <span class="note-related-title">An introduction to MDP</span>
+            <span class="note-related-kicker">Seminar note</span>
+            <span class="note-related-title">An Introduction to Markov Decision Processes</span>
           </a>
         </div>
       </div>
