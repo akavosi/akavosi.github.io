@@ -7,10 +7,9 @@
 
   <title>Max-Cut on a Sphere — Artin Kavoosi</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Why relaxing a graph-partitioning problem from the two-point set {-1, +1} to the whole sphere turns an NP-hard problem convex, and why slicing that sphere with one random plane recovers a cut worth at least 0.878567 of the optimum.">
+  <meta name="description" content="The Goemans–Williamson Max-Cut algorithm: semidefinite relaxation, random-hyperplane rounding, and a numerical experiment on the Petersen graph.">
   <meta name="theme-color" content="#ffffff">
   <script>/* Theme boot: apply the saved theme before first paint (see themes.js) */(function(){var d=document.documentElement,t,s;try{t=localStorage.getItem("ak-site-theme");s=localStorage.getItem("ak-site-scheme")}catch(e){}if(!/^[a-z0-9-]{1,40}$/.test(t||"")){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tokyo-night":"original";s=t=="original"?"light":"dark"}d.setAttribute("data-theme",t);d.setAttribute("data-scheme",s=="dark"?"dark":"light")})()</script>
-  <link rel="alternate" type="application/rss+xml" title="Artin Kavoosi — Research Notes" href="../feed.xml">
 
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
   <link rel="shortcut icon" type="image/png" href="../../favicon.png">
@@ -72,27 +71,19 @@
             <img src="../assets/max-cut-on-a-sphere/mcs_hero_poster.png" alt="A ten-vertex Petersen graph drawn as gold and navy points on the surface of a sphere, with a translucent gold disc slicing through the sphere as a random separating hyperplane and thick gold edges tracing the resulting cut.">
           </div>
           <div class="post-hero-text">
-            <span class="post-meta">Technical Note &middot; Combinatorial Optimization / Convex Relaxation<span class="series-badge">Geometry of Optimization series</span></span>
+            <span class="post-meta">Technical note &middot; September 2026<span class="series-badge">Geometry of Optimization</span></span>
             <h1>Max-Cut on a Sphere</h1>
-            <p class="post-tagline">A graph, a sphere, and one random plane.</p>
+            <p class="post-tagline">From graph partitioning to semidefinite relaxation and rounding.</p>
           </div>
         </div>
 
         <div class="note-abstract">
           <span class="note-abstract-label">Abstract</span>
-          <p>Max-Cut is NP-hard, but relaxing its two-point constraint \(x_i \in \{-1, +1\}\) to a
-            unit-sphere constraint \(v_i \in S^{d-1}\) turns it into a semidefinite program that can be
-            solved exactly in polynomial time. Slicing the resulting sphere with a single uniformly
-            random hyperplane and reading off the sign of each vertex recovers a graph cut whose
-            expected value is provably at least \(\alpha_{GW} \approx 0.878567\) times the true
-            optimum &mdash; the Goemans&ndash;Williamson algorithm. This note derives the relaxation, proves the
-            exact geometry behind the rounding step, verifies \(\alpha_{GW}\) numerically rather than
-            quoting it, and runs the whole pipeline on the Petersen graph to keep every claim checked
-            against a real, exactly-solved instance.</p>
+          <p>Max-Cut is NP-hard. Relaxing the two-point constraint \(x_i \in \{-1, +1\}\) to a unit-sphere constraint \(v_i \in S^{d-1}\) leads, through a Gram-matrix formulation, to a semidefinite program that can be solved to prescribed precision in polynomial time. A uniformly random hyperplane then produces a cut whose expected value is at least \(\alpha_{GW} \approx 0.878567\) times the true optimum, as in the Goemans&ndash;Williamson algorithm. This note derives the relaxation and rounding geometry, computes \(\alpha_{GW}\) numerically, and illustrates the procedure on the Petersen graph.</p>
           <div class="note-abstract-tags">
             <span class="tag-pill">Semidefinite Programming</span>
             <span class="tag-pill">Approximation Algorithms</span>
-            <span class="tag-pill">~11 min read</span>
+            <span class="tag-pill">~12 min read</span>
           </div>
         </div>
 
@@ -104,25 +95,11 @@
         <div class="post-article-body">
 
           <p>
-            Max-Cut asks a simple question: given a graph, split its vertices into two groups so that
-            as much total edge weight as possible crosses between them. It is also, in the technical
-            sense, hopeless &mdash; one of Karp's original twenty-one NP-complete problems, with no known
-            polynomial-time algorithm and (assuming P &ne; NP) no way to find the exact optimum on a
-            large graph before the heat death of the universe. And yet in 1995, Goemans and Williamson
-            showed you can get provably, quantifiably close to the optimum in polynomial time, using an
-            idea that has nothing to do with graphs at first glance: forget the two-point constraint
-            \(x_i \in \{-1, +1\}\) entirely, let each vertex become a point anywhere on a high-dimensional
-            sphere, solve a convex program over that continuum, and then slice the sphere in half with a
-            single random plane.
+            Max-Cut asks how to partition a graph’s vertices into two sets so the total weight of edges between them is as large as possible. Its decision version is one of Karp’s original twenty-one NP-complete problems, and no polynomial-time exact algorithm is known for the general problem. In 1995, Goemans and Williamson showed how to approximate the optimum with a provable guarantee in polynomial time. Their approach relaxes the constraint \(x_i \in \{-1, +1\}\), assigns unit vectors to vertices, solves a convex program, and rounds the solution using a random hyperplane.
           </p>
 
           <p>
-            This note walks through why that works, end to end: the exact combinatorial problem, the
-            relaxation that turns it convex, the geometric fact that makes random rounding
-            analyzable at all, and the numeric constant \(\alpha_{GW} \approx 0.878567\) that the whole
-            argument earns. Every number below is computed, not quoted &mdash; the
-            <a href="#code-and-reproducibility">code repository</a> reruns the entire pipeline and
-            reproduces every figure.
+            The derivation begins with the discrete optimization problem, introduces the convex relaxation, and then uses geometry to analyze rounding. The resulting approximation constant \(\alpha_{GW} \approx 0.878567\) is evaluated numerically. The <a href="#code-and-reproducibility">code repository</a> contains the pipeline used to reproduce the figures.
           </p>
 
           <h2>The problem, exactly</h2>
@@ -155,11 +132,7 @@
           </p>
 
           <p>
-            For the small instance used throughout this note (10 vertices, hence 512 candidate cuts)
-            exhaustive enumeration is trivial and exact. That number won't stay small for long: a
-            35-vertex graph already has more candidate cuts than atoms estimated in the observable
-            universe. The relaxation below is what makes the problem tractable well past the point
-            where brute force stops being an option.
+            For the 10-vertex instance used here, exhaustive enumeration of 512 distinct cuts is inexpensive. The number grows rapidly: a 35-vertex graph has 2^34 distinct cuts, over 17 billion. The relaxation offers an alternative once enumeration becomes impractical.
           </p>
 
           <h2>From two points to a sphere</h2>
@@ -233,18 +206,12 @@
           </div>
 
           <p>
-            Solving the SDP hands back an optimal Gram matrix \(X^\star\), which is factored via
-            eigendecomposition into unit vectors \(v_1, \ldots, v_n \in \mathbb{R}^d\) &mdash; one point on a
-            high-dimensional sphere per vertex, encoding exactly how compatible or opposed the SDP
-            "wants" each pair of vertices to be, through the angle between their vectors.
+            The optimal Gram matrix \(X^\star\) can be factored by eigendecomposition into unit vectors \(v_1, \ldots, v_n \in \mathbb{R}^d\). The angle between each pair encodes their relationship in the SDP solution.
           </p>
 
           <h2>A concrete instance: the Petersen graph</h2>
           <p>
-            To keep every claim in this note checkable against ground truth rather than merely
-            plausible, everything below runs on one fixed, small, exactly-solvable graph: the
-            <strong>Petersen graph</strong> &mdash; ten vertices, an outer pentagon and an inner pentagram
-            connected by five spokes, three-regular and triangle-free.
+            The example uses the <strong>Petersen graph</strong>, which has ten vertices arranged as an outer pentagon and inner pentagram joined by five spokes. The graph is three-regular and triangle-free. Its small size allows exact enumeration to provide a reference for the relaxation and rounding experiment.
           </p>
 
           <figure class="post-figure">
@@ -256,16 +223,7 @@
           </figure>
 
           <p>
-            The Petersen graph was not the single highest-scoring candidate in the search that produced
-            it &mdash; a scoring pass over a dozen graphs (circulants, random geometric graphs, two-cluster
-            graphs, several seeds each) ranked instances by a composite of integrality gap, rounding
-            variance, and probability of hitting the true optimum, and a two-cluster instance with 13
-            vertices scored marginally higher. The Petersen graph was chosen anyway, deliberately
-            overriding the raw ranking: it is a canonical, instantly-recognizable named graph whose
-            pentagon-and-pentagram layout draws with almost no edge clutter, which matters enormously
-            for a note whose entire point is to be looked at. The full leaderboard is checked into the
-            repository's <code>data/candidate_scores.json</code> for anyone who wants to see the
-            comparison, along with the graph-generation code for every candidate considered.
+            A screening of a dozen candidate graphs, including circulants, random geometric graphs and two-cluster graphs with several seeds, used a composite score of integrality gap, rounding variance and probability of reaching the optimum. A 13-vertex two-cluster instance scored slightly higher than the Petersen graph. I selected the Petersen graph for its familiar, uncluttered drawing. The comparison and graph-generation code are available in the repository’s <code>data/candidate_scores.json</code>.
           </p>
 
           <p>
@@ -288,43 +246,25 @@
 
           <h2>What the SDP solution actually looks like</h2>
           <p>
-            Solving the relaxation on the Petersen graph (CVXPY, CLARABEL solver) produces a Gram
-            matrix whose numerical rank is <strong>4</strong>, not 3 &mdash; the SDP vectors \(v_i\) do not,
-            in general, live on an ordinary sphere in three dimensions that could be drawn without
-            distortion. This is worth stating plainly rather than glossing over: any 3D picture of
-            these vectors is necessarily a projection, and every embedding figure in this note
-            discloses that fact directly in its caption. The specific projection used is a PCA
-            projection onto the top three principal components of the vectors, followed by
-            renormalization back to unit length purely so the points can be drawn plausibly on a
-            drawable sphere. For this instance, that projection captures only 75% of the vectors'
-            variance (\([0.25, 0.25, 0.25]\) across the three retained components) &mdash; a meaningful
-            loss, not a rounding artifact.
+            The CVXPY formulation solved with CLARABEL gives a Gram matrix of numerical rank <strong>4</strong>, not 3. The vectors \(v_i\) therefore cannot be displayed on a three-dimensional sphere without distortion. The figures project them onto the three leading principal components and renormalize them for display. This projection retains 75% of their variance (\([0.25, 0.25, 0.25]\) across the retained components), so it omits a meaningful part of the full-dimensional geometry.
           </p>
 
           <p>
-            The discipline this note follows throughout: <strong>every numerical claim &mdash; every
+            The distinction matters throughout the note: <strong>every numerical claim &mdash; every
             angle, every probability, every rounding decision &mdash; is computed from the true,
-            full-dimensional SDP vectors, never from the projected coordinates used for drawing.</strong>
-            The picture below is illustrative; the numbers quoted anywhere in this note are not derived
-            from it.
+            full-dimensional SDP vectors, never from the projected coordinates used for drawing.</strong> The displayed geometry is illustrative, and the numerical results use the original vectors.
           </p>
 
           <figure class="post-figure">
             <img src="../assets/max-cut-on-a-sphere/mcs_sdp_embedding.png" alt="A sphere with ten navy points scattered across its surface at various latitudes and longitudes, one gold line segment connecting two adjacent points near the bottom, with a caption noting this is a PCA projection to R^3 for display only, capturing 75.0% of variance." loading="lazy">
             <figcaption>
-              The SDP's optimal vectors \(v_i\), PCA-projected to three dimensions purely for display.
-              The true solution has rank 4 and only 75% of its variance survives this projection &mdash; a
-              disclosure this note repeats on every embedding figure rather than making once and
-              hoping it's remembered.
+              The optimal SDP vectors \(v_i\), shown using a three-dimensional PCA projection. The original solution has rank 4; the projection retains 75% of its variance.
             </figcaption>
           </figure>
 
           <h2>Rounding: cutting the sphere with a random plane</h2>
           <p>
-            The SDP hands back vectors, not a cut &mdash; something has to turn a sphere full of continuous
-            points back into a discrete \(\{-1, +1\}\) assignment. Goemans and Williamson's insight is
-            to do this with a single random hyperplane through the origin: sample a uniformly random
-            unit direction \(r \in \mathbb{R}^d\), and set
+            The SDP produces vectors rather than a discrete \(\{-1, +1\}\) assignment. Goemans and Williamson convert these to a cut using a random hyperplane through the origin. Draw a uniformly random unit direction \(r \in \mathbb{R}^d\) and set
           </p>
           <div class="thm-box">
             <span class="thm-label">Random-hyperplane rounding</span>
@@ -380,26 +320,15 @@
           </figure>
 
           <p>
-            An MP4 and a WebP fallback are both available in the repository; the animation itself
-            is not set to autoplay, precisely so it respects a visitor's motion preferences by default
-            rather than requiring JavaScript to detect and override them.
+            The repository includes an MP4 and a WebP fallback. Playback is not automatic, so visitors can choose whether to view the animation.
           </p>
 
           <h2>Why this rounding step is analyzable: the exact 2D argument</h2>
           <p>
-            The random-hyperplane trick would just be a heuristic without the following fact, which is
-            exact geometry, not an approximation: for any two unit vectors \(v_i, v_j\) at angle
-            \(\theta_{ij}\), a uniformly random hyperplane normal \(r\) separates them &mdash; puts them on
-            opposite sides &mdash; with probability exactly \(\theta_{ij} / \pi\), regardless of the
-            ambient dimension \(d\).
+            The rounding analysis rests on an exact geometric result. For two unit vectors \(v_i, v_j\) separated by angle \(\theta_{ij}\), a uniformly random hyperplane normal \(r\) places them on opposite sides with probability \(\theta_{ij} / \pi\), independently of ambient dimension \(d\).
           </p>
           <p>
-            The reason the ambient dimension drops out entirely is itself worth stating: \(v_i\) and
-            \(v_j\) span a 2-dimensional subspace no matter how large \(d\) is, and the projection of an
-            isotropic (rotationally symmetric) random direction in \(\mathbb{R}^d\) onto any fixed
-            2-plane is again isotropic within that plane. So the question of whether \(r\) separates
-            \(v_i\) and \(v_j\) is really a question that lives entirely inside a single 2D disk, and can
-            be answered by looking at that disk directly:
+            The vectors \(v_i\) and \(v_j\) span a plane, or lie on the same line, regardless of ambient dimension \(d\). The projection of an isotropic random direction in \(\mathbb{R}^d\) onto a fixed two-dimensional plane is isotropic within that plane. Consequently, whether \(r\) separates \(v_i\) and \(v_j\) can be studied in two dimensions, with the collinear cases following directly.
           </p>
 
           <figure class="post-figure">
@@ -415,12 +344,7 @@
           </figure>
 
           <p>
-            This is checked directly against simulation, not just asserted: sampling 200,000 random
-            directions in the true ambient dimension and measuring how often they actually separate
-            this pair of vectors gives an empirical separation probability of
-            <strong>0.733305</strong>, against the formula's predicted <strong>0.732280</strong> &mdash; an
-            absolute error of about \(0.001\), consistent with ordinary Monte Carlo noise at that
-            sample size and not a systematic discrepancy.
+            The simulation uses 200,000 random directions in the full ambient dimension. The observed separation probability is <strong>0.733305</strong>, compared with the theoretical <strong>0.732280</strong>, for an absolute error of approximately \(0.001\). The difference is consistent with Monte Carlo variation at this sample size.
           </p>
 
           <h2>The Goemans&ndash;Williamson guarantee</h2>
@@ -459,20 +383,14 @@
           </figure>
 
           <p>
-            This constant is located here by direct numerical minimization of \(r(\theta)\) over
-            \((0, \pi]\) (SciPy's bounded scalar minimizer), not hardcoded from the literature: the
-            minimizer found is \(\theta^\star \approx 2.331122\) radians, with \(\alpha_{GW} \approx
-            0.8785672058\). This matches the published Goemans&ndash;Williamson constant \(\alpha_{GW}
-            \approx 0.878567\) to six decimal places &mdash; a genuine cross-check against the literature,
-            performed after the fact, rather than the source of the number.
+            Numerical minimization of \(r(\theta)\) over \((0, \pi]\) using SciPy’s bounded scalar minimizer gives \(\theta^\star \approx 2.331122\) radians and \(\alpha_{GW} \approx
+            0.8785672058\). The value agrees to six decimal places with the Goemans&ndash;Williamson constant \(\alpha_{GW}
+            \approx 0.878567\).
           </p>
 
           <h2>Checking the guarantee against the actual experiment</h2>
           <p>
-            All of the theory above makes a claim about an <em>expectation</em>. To see it hold up
-            empirically, the pipeline runs 20,000 independent rounds of random-hyperplane rounding on
-            the Petersen graph's actual SDP vectors, seeded for reproducibility, and records the full
-            distribution of resulting cut values.
+            The preceding analysis concerns an <em>expectation</em>. To illustrate it numerically, the experiment records the distribution of cut values from 20,000 independent, seeded random-hyperplane draws on the Petersen graph’s SDP vectors.
           </p>
 
           <figure class="post-figure figure-wide">
@@ -486,63 +404,22 @@
           </figure>
 
           <p>
-            Three different quantities are at stake here, and it matters that they never get
-            conflated: the <strong>exact optimum</strong> (12, found by brute-force enumeration, the
-            only one of the three that is a hard combinatorial fact), the <strong>SDP relaxation
-            value</strong> (12.5, an upper bound obtained by convex optimization, not achievable by any
-            actual cut), and the <strong>empirical rounding outcome</strong> (mean 10.9787, standard
-            deviation 0.7831, over 20,000 trials on this specific instance). The empirical mean-to-exact
-            ratio here is \(10.9787 / 12 \approx 0.9149\), comfortably above the \(\alpha_{GW} \approx
-            0.8786\) worst-case floor the theorem guarantees &mdash; exactly what the theorem predicts,
-            since \(\alpha_{GW}\) is a guaranteed lower bound on performance across all graphs, not a
-            typical-case prediction for any one of them. Over the 20,000 trials, the best single
-            rounding found the true optimum outright (ratio 1.0 to the exact value), and the exact
-            optimum was hit in 25.4% of all trials &mdash; unusually high for such a small graph, and part
-            of why the Petersen graph makes a legible teaching example rather than a typical one.
+            The comparison distinguishes the <strong>exact optimum</strong> (12, obtained by exhaustive enumeration), the <strong>SDP relaxation
+            value</strong> (12.5, an upper bound from convex optimization), and the <strong>empirical rounding outcome</strong> (mean 10.9787 and standard deviation 0.7831 over 20,000 trials). The observed mean-to-optimum ratio is \(10.9787 / 12 \approx 0.9149\), above the \(\alpha_{GW} \approx
+            0.8786\) worst-case floor. The constant \(\alpha_{GW}\) is a lower bound for expected performance, not a prediction of the ratio for every instance. The best trial reached the exact optimum (ratio 1.0), which occurred in 25.4% of trials. This makes the small Petersen graph a useful illustrative example rather than a representative benchmark.
           </p>
 
           <h2>A real bug, and why it didn't change any published number</h2>
           <p>
-            An early version of the function computing \(r(\theta)\) special-cased its behavior as
-            \(\theta \to 0\) to the finite value \(2/\pi\), on the assumption that the \(0/0\) form at
-            \(\theta = 0\) was a removable singularity of the ordinary \(\sin(\theta)/\theta \to 1\)
-            variety. It is not: near \(\theta = 0\), the numerator \(\theta/\pi\) vanishes linearly while
-            the denominator \((1-\cos\theta)/2 = \sin^2(\theta/2)\) vanishes quadratically, so the true
-            ratio diverges to \(+\infty\), not to \(2/\pi\). A unit test that checked \(r(\theta)\)'s
-            behavior directly at small \(\theta\) caught the discrepancy immediately. The fix rewrites
-            the denominator using the numerically stable half-angle identity \(\sin^2(\theta/2)\) and
-            returns \(+\infty\) at \(\theta = 0\) rather than a finite, incorrect placeholder. Because
-            \(\alpha_{GW}\)'s actual minimizer sits at \(\theta^\star \approx 2.33\) radians &mdash; nowhere
-            near the mis-specified branch near zero &mdash; this bug never altered any number quoted
-            in this note or stored in <code>results/results.json</code>. It's documented here rather
-            than silently dropped, since it was a real bug in intermediate code, not a synthetic
-            teaching example.
+            An earlier implementation of \(r(\theta)\) returned a finite value \(2/\pi\) as \(\theta \to 0\), treating the \(0/0\) expression at \(\theta = 0\) as a removable singularity of the \(\sin(\theta)/\theta \to 1\) kind. Near \(\theta = 0\), however, \(\theta/\pi\) vanishes linearly and \((1-\cos\theta)/2 = \sin^2(\theta/2)\) quadratically; their ratio diverges to \(+\infty\) rather than \(2/\pi\). A unit test checking \(r(\theta)\) at small \(\theta\) exposed the error. The revised code uses the stable half-angle identity \(\sin^2(\theta/2)\) and returns \(+\infty\) at \(\theta = 0\). Since the minimizer of \(\alpha_{GW}\) is at \(\theta^\star \approx 2.33\) radians, away from the branch near zero, the bug did not affect the results quoted here or stored in <code>results/results.json</code>.
           </p>
 
           <h2>Strengths, limits, and what's next</h2>
           <p>
-            The strengths of this approach are exactly what motivated using it: the SDP relaxation is
-            solvable to high precision in polynomial time regardless of how the underlying Max-Cut
-            instance is structured, the \(\theta/\pi\) rounding analysis is exact rather than an
-            approximation of an approximation, and the resulting \(0.878567\) guarantee is a genuine
-            worst-case bound over <em>every</em> graph, not a typical-case observation. Karloff later
-            showed this bound is tight for the algorithm as stated &mdash; there exist graphs on which no
-            choice of hyperplane distribution does better &mdash; and separately, Khot, Kindler, Mossel and
-            O'Donnell showed that beating \(\alpha_{GW}\) at all is NP-hard assuming the Unique Games
-            Conjecture, which is about as strong a "this is essentially the best you can do with this
-            style of argument" result as exists in the field.
+            The relaxation is a convex SDP that can be solved to high precision in polynomial time, and the \(\theta/\pi\) rounding analysis gives an exact probability. The resulting \(0.878567\) approximation guarantee is a worst-case bound for <em>every</em> graph with nonnegative edge weights. Karloff subsequently studied the tightness of this bound; Khot, Kindler, Mossel and O’Donnell established the NP-hardness of beating \(\alpha_{GW}\) under the Unique Games Conjecture.
           </p>
           <p>
-            The limits are equally real for this specific note: everything here runs on a single
-            10-vertex instance, chosen in part for how well it draws, not for statistical breadth across
-            graph families; the SDP solve itself, while polynomial, scales noticeably worse than
-            first-order methods once \(n\) reaches the thousands, which is why large-scale Max-Cut
-            solvers often use SDP-derived vectors as a bound and a fast local-search or spectral method
-            for the actual cut found in practice. A natural extension worth trying next: repeat this
-            exact pipeline on a family of instances (say, several random Erdős&ndash;Rényi graphs
-            at different densities) and check whether the empirical mean-to-exact ratio stays as far
-            above \(\alpha_{GW}\) as it does here, or whether the Petersen graph's generosity is
-            somewhat special to its symmetry.
+            The experiment covers a single 10-vertex graph selected partly for ease of visualization, not statistical breadth. The SDP solve can also scale less favorably than first-order methods once \(n\) reaches the thousands. Large-scale approaches may therefore use SDP-derived bounds or vectors alongside local-search or spectral methods. A useful extension would repeat the pipeline across Erdős&ndash;Rényi graphs of different densities to see whether their empirical ratios are as far above \(\alpha_{GW}\) as the Petersen graph’s.
           </p>
 
           <h2 id="code-and-reproducibility">Code and reproducibility</h2>
@@ -568,13 +445,7 @@
 
           <h2>Open questions</h2>
           <p>
-            Two things left unresolved by this note specifically: whether the empirical rounding gap
-            (mean-to-exact ratio \(\approx 0.915\) here) tracks graph symmetry in a way that could be
-            predicted without running 20,000 trials, and whether a cheap, structure-aware initial guess
-            for the random hyperplane (rather than a fully uniform draw) could shrink the number of
-            rounding attempts needed to reliably hit the true optimum on graphs like this one, without
-            sacrificing the worst-case guarantee that makes the uniform version provable in the first
-            place.
+            Two questions remain open in this note. Does graph symmetry help explain the empirical rounding ratio (\(\approx 0.915\) here) without 20,000 trials? Could a structure-aware choice of initial hyperplane reduce the number of trials needed to reach the optimum, while preserving the worst-case guarantee of uniform rounding?
           </p>
 
         </div>
