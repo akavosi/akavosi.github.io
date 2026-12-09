@@ -7,10 +7,9 @@
 
   <title>Perishable Inventory: Age-Tracked Dynamics — Artin Kavoosi</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An age-tracked inventory model for perishable products with a five-day shelf life, where an exact stochastic dynamic program, two independently written scenario-tree MIPs, and a learned policy all solve the same instance and are checked against each other.">
+  <meta name="description" content="An age-tracked perishable-inventory model with a five-day shelf life, comparing exact dynamic programming, two integer-programming implementations, and a learned policy.">
   <meta name="theme-color" content="#ffffff">
   <script>/* Theme boot: apply the saved theme before first paint (see themes.js) */(function(){var d=document.documentElement,t,s;try{t=localStorage.getItem("ak-site-theme");s=localStorage.getItem("ak-site-scheme")}catch(e){}if(!/^[a-z0-9-]{1,40}$/.test(t||"")){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tokyo-night":"original";s=t=="original"?"light":"dark"}d.setAttribute("data-theme",t);d.setAttribute("data-scheme",s=="dark"?"dark":"light")})()</script>
-  <link rel="alternate" type="application/rss+xml" title="Artin Kavoosi — Research Notes" href="../feed.xml">
 
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
   <link rel="shortcut icon" type="image/png" href="../../favicon.png">
@@ -66,25 +65,20 @@
             <img src="../assets/perishable-inventory/age_surface_3d_hero.png" alt="A 3D bar field over a day-by-age grid. Tall pale bars of fresh stock sit along the near edge and step diagonally back and down through the age classes, with dark red bars along the far row marking the units that expired.">
           </div>
           <div class="post-hero-text">
-            <span class="post-meta">Technical Note &middot; Polyglot OR Series<span class="series-badge">Polyglot OR series &middot; Part 1 of 3</span></span>
-            <h1>Perishable Inventory</h1>
-            <p class="post-tagline">Five units that expire tonight are not five units.</p>
+            <span class="post-meta">Technical note &middot; October 2026<span class="series-badge">Polyglot OR &middot; Part 1 of 3</span></span>
+            <h1>Perishable Inventory: Age-Tracked Dynamics</h1>
+            <p class="post-tagline">Why the age of inventory matters as much as its quantity.</p>
           </div>
         </div>
 
         <div class="note-abstract">
           <span class="note-abstract-label">Abstract</span>
-          <p>An age-tracked inventory model for a perishable product with a five-day shelf
-            life, in which stock is carried as a vector of exact ages rather than a single
-            total, and a fixed ordering cost makes replenishment lumpy enough that units
-            genuinely expire. An exact stochastic dynamic program, two independently written
-            deterministic-equivalent integer programs, and a learned policy all solve the
-            same 128-scenario instance, and every claim below is the number they agree on.</p>
+          <p>This note models a perishable product with a five-day shelf life, tracking inventory by age rather than total quantity. A fixed ordering cost encourages replenishment in batches, allowing stock to expire. An exact stochastic dynamic program, two independently implemented deterministic-equivalent integer programs and a learned policy are evaluated on the same 128-scenario instance.</p>
           <div class="note-abstract-tags">
             <span class="tag-pill">Perishable Inventory</span>
             <span class="tag-pill">Stochastic Programming</span>
             <span class="tag-pill">Integer Programming</span>
-            <span class="tag-pill">~9 min read</span>
+            <span class="tag-pill">~6 min read</span>
           </div>
         </div>
 
@@ -96,55 +90,28 @@
         <div class="post-article-body">
 
           <p>
-            A blood bank with forty units on the shelf and a hospital with forty units on the
-            shelf are not in the same position, and the difference is not visible in the
-            number forty. If thirty of those units expire tomorrow, one of them is about to
-            throw away most of its inventory and the other is comfortable. Almost every
-            inventory model in practice reports the total anyway, and almost every
-            replenishment rule in practice reorders off that total.
+            Two facilities may each have forty units in stock but face quite different inventory decisions. If thirty units at one facility expire tomorrow while the other facility holds fresher stock, the same aggregate inventory level hides a significant difference in usable supply. Replenishment rules based only on total inventory cannot account directly for this age distribution.
           </p>
 
           <p>
-            This note is about what you get back when you refuse to aggregate. Stock is
-            carried as a vector \((n_1,\dots,n_5)\) — how many units are one day old, two days
-            old, and so on to the day they are scrapped — and the decision is made against
-            that whole vector. The instance is small on purpose: a five-day shelf life over a
-            seven-day horizon, with two-point demand each day, which is 128 scenarios in
-            total. Small enough that the exact answer is computable, which means every
-            policy in this post can be scored against a provable optimum rather than against
-            whichever policy happened to do best.
+            The model retains stock as a vector \((n_1,\dots,n_5)\), with one component for each age class up to the day of expiry. Decisions use the entire vector. A five-day shelf life, seven-day horizon and two-point demand distribution each day give 128 scenarios. This small instance can be solved exactly, so every policy can be evaluated against the optimum.
           </p>
 
           <figure class="post-figure figure-wide">
             <img src="../assets/perishable-inventory/age_stack_flagship.png" alt="Three stacked-area panels showing expected inventory by age for the optimal, learned, and base-stock policies, with a lower strip in each panel showing units scrapped and demand missed per day.">
             <figcaption>
-              Expected end-of-day inventory split by age class, under three policies, as exact
-              expectations over all 128 demand scenarios — there is no sampling anywhere in
-              this figure. The lower strip carries the two failure modes on their own scale,
-              because at roughly one unit against a twenty-unit pile they would otherwise be
-              invisible. The rightmost panel is the whole argument: the base-stock policy
-              holds the <em>smallest</em> pile and still misses the most demand.
+              Expected end-of-day inventory by age class for three policies, obtained by exact enumeration of all 128 demand scenarios. The lower strip uses a separate scale for spoilage and unmet demand, which would otherwise be difficult to see against the roughly twenty-unit stock levels. The rightmost panel shows that the base-stock policy holds the <em>smallest</em> inventory and still misses the most demand.
             </figcaption>
           </figure>
 
           <h2>What this is</h2>
           <p>
-            This is a complete, checkable treatment of one small perishable-inventory
-            instance, written for someone comfortable reading a recursion who has never had
-            to defend an inventory number to an auditor. There are no learned components in
-            the baseline and no approximations in the optimum. The interesting content is in
-            the disagreement between the three policies, and specifically in <em>why</em> the
-            standard industrial heuristic loses ground it looks like it should be winning.
+            This note studies a small, reproducible inventory instance. The baseline uses no learned components, and the optimal value is computed exactly. The comparison focuses on the differences between the three policies, especially <em>why</em> the base-stock heuristic loses profit relative to the optimal policy.
           </p>
 
           <h2>The model</h2>
           <p>
-            Shelf life is \(m = 5\) days, horizon \(T = 7\) days, and the lead time is zero: an
-            order placed for day \(t\) is on the shelf that morning as age-1 stock. Demand is
-            non-stationary, peaking midweek and collapsing at the weekend, with two
-            equiprobable outcomes each day. Unmet demand is lost, not backordered — the
-            customer goes elsewhere, which is the right assumption for a product people buy
-            fresh.
+            Shelf life is \(m = 5\) days and the horizon is \(T = 7\) days. Lead time is zero, so an order placed on day \(t\) arrives that morning as age-1 stock. Demand varies by day, with two equally likely outcomes, a midweek peak and lower weekend demand. The model assumes lost sales rather than backordering, as is appropriate for the fresh-product setting considered here.
           </p>
 
           <p>
@@ -179,15 +146,7 @@
           </div>
 
           <p>
-            The fixed cost is not decoration, and getting to it took three passes at the
-            instance. Without \(K\), the optimal policy on a five-day shelf life simply orders
-            close to just-in-time every single day, nothing ever reaches age five, and
-            expected wastage is exactly zero — a perishable inventory model in which
-            perishability never binds. A parameter sweep confirmed this held across every
-            cost ratio tried: shortage penalties from 2 to 6 and wastage costs from 4 to 12
-            all produced the same degenerate answer. Charging \(K = 40\) per replenishment
-            forces batching, stock gets built ahead of the midweek peak, and units that miss
-            the peak can genuinely die. Only then is there a tradeoff worth drawing.
+            The fixed ordering cost is important for this instance. Without \(K\), the optimal policy orders nearly just in time and no inventory reaches age five; expected wastage is zero. A sweep over shortage penalties from 2 to 6 and wastage costs from 4 to 12 gave the same result. Adding a charge of \(K = 40\) per order encourages batching ahead of the midweek peak, so unsold stock may expire. This makes the tradeoff between spoilage and shortage visible.
           </p>
 
           <h2>What is actually computed</h2>
@@ -212,76 +171,37 @@
 
           <h3>Three methods, one number</h3>
           <p>
-            The dynamic program and the two integer programs are genuinely independent: a
-            backward recursion over states on one side, a flat deterministic equivalent over a
-            scenario tree on the other, written twice against different modelling layers. They
-            agree to six decimal places on an optimal expected profit of
-            <strong>257.867188</strong>, on a first-day order of 22 units, and on the resulting
-            1.3984 units spoiled and 1.1016 units of demand missed. Building both integer
-            programs was worth it for exactly one reason: the first version of the scenario
-            tree returned <code>238.445312</code>, which is <em>below</em> the dynamic program's
-            answer and therefore impossible, since a correct deterministic equivalent must
-            match it. The bug was an off-by-one in how initial stock was aged before day one,
-            and nothing but a second exact method would have caught it.
+            The dynamic program uses backward recursion over states, whereas the two independently implemented integer programs use a deterministic equivalent over the scenario tree. All three agree to six decimal places on expected profit of <strong>257.867188</strong>, a first-day order of 22 units, expected spoilage of 1.3984 units and unmet demand of 1.1016 units. The initial scenario-tree implementation returned <code>238.445312</code>, which is <em>below</em> the dynamic program’s value and indicated a discrepancy between the models. Comparing the implementations revealed an off-by-one error in the treatment of initial inventory before day one.
           </p>
 
           <div class="thm-box">
             <span class="thm-label">Oldest-first issuing is proved here, not assumed</span>
             <p>
-              Both integer programs leave issuing completely free: sales are chosen per age
-              class and no FIFO constraint appears anywhere in either model. Their feasible
-              sets therefore strictly contain every oldest-first plan, so their optimum must be
-              at least the dynamic program's, which does force oldest-first. Both return
-              <em>exactly</em> the dynamic program's value — a slack of \(+0.000000\). Freedom to
-              issue any age buys nothing, which is a proof that oldest-first is optimal on this
-              instance rather than a modelling convenience. The solver does report 14 and 21
-              nodes respectively where it sold a younger unit while an older one went unsold;
-              those are ties on an alternate optimum, not improvements.
+              The integer programs allow sales from any age class without a FIFO constraint. They therefore include the oldest-first plans considered by the dynamic program, and their optimal value cannot be lower. Both return <em>exactly</em> the dynamic program’s value, with a difference of \(+0.000000\). Thus oldest-first is optimal on this instance. The two solvers report 14 and 21 nodes, respectively, in which a younger unit is sold while an older unit remains; these are alternative optima rather than improvements in objective value.
             </p>
           </div>
 
           <figure class="post-figure figure-wide">
             <img src="../assets/perishable-inventory/convergence_chart.png" alt="Left: three stacked columns decomposing gross revenue into acquisition, fixed ordering, holding, shortage and spoilage costs down to net profit. Right: horizontal bars showing each policy's percentage shortfall below the proven optimum.">
             <figcaption>
-              Left, where the money goes: each column is gross revenue eaten downward by each
-              cost, with the navy block the net that survives. Right, every run measured
-              against the proven optimum — five learning seeds shown individually rather than
-              averaged, because the spread from 5.64% to 15.59% is the honest result.
+              Left: gross revenue less the individual cost components, with net profit in navy. Right: performance relative to the exact optimum. The five learning seeds are shown separately to retain the observed spread from 5.64% to 15.59%.
             </figcaption>
           </figure>
 
           <h2>The result, and why the heuristic loses</h2>
           <p>
-            The best \((s,S)\) policy on this instance is \((7, 25)\) and earns 213.95, which is
-            17.03% below optimal. The best of five learned policies earns 243.32, or 5.64%
-            below optimal — <strong>13.73% better than the best base-stock rule that exists
-            here</strong>. Averaged over all five seeds the learned policy earns 227.65, still
-            comfortably ahead of the heuristic but with a spread wide enough that reporting
-            only the best seed would be dishonest.
+            The best \((s,S)\) policy in the search is \((7, 25)\), with expected profit of 213.95, or 17.03% below optimal. The best of the five learned policies earns 243.32, 5.64% below optimal — <strong>13.73% better than the best base-stock rule that exists
+            here</strong>. Across all five seeds, average expected profit is 227.65. The spread between runs is substantial, so the best seed alone would give an incomplete picture.
           </p>
 
           <p>
-            The mechanism is the part worth keeping. Read the spoilage numbers and the
-            base-stock policy looks like the careful one: it scraps 0.9688 units against the
-            optimal policy's 1.3984. It wastes <em>less</em> than optimal play. It also misses
-            3.9375 units of demand against the optimal policy's 1.1016 — nearly four times the
-            shortage — and that is where the 17% goes. Watching only a single scalar of on-hand
-            stock, it cannot distinguish a shelf holding twenty fresh units from a shelf
-            holding twenty units that expire within two days. Its only defence against
-            spoilage is to hold less, so it holds less, and then it is empty in the middle of
-            the week when demand realises high. The optimal policy accepts more spoilage on
-            purpose, because a unit thrown away costs 8 while a sale missed costs 6 in penalty
-            plus 10 in forgone revenue.
+            The base-stock policy spoils 0.9688 units, compared with 1.3984 under the optimal policy. In that sense it wastes <em>less</em> than optimal play. However, its unmet demand is 3.9375 units versus 1.1016, nearly four times as much, accounting for the loss in profit. An aggregate inventory level cannot distinguish twenty fresh units from twenty units close to expiry. The base-stock policy carries less stock and is more exposed to high midweek demand. The optimal policy tolerates more spoilage because an expired unit costs 8, whereas a lost sale costs 6 in penalties plus 10 in forgone revenue.
           </p>
 
           <figure class="post-figure figure-wide">
             <img src="../assets/perishable-inventory/filmstrip.png" alt="Seven small panels, one per day, each showing the shelf as bars across five age classes, with a batch of stock visibly stepping one age class to the right each day until nine units are scrapped on day seven.">
             <figcaption>
-              One of the 128 demand paths, probability 1/128, selected by a search over all of
-              them for the path that best shows the mechanism. A 22-unit order on day three
-              meets a collapse to four units of demand; you can watch that batch march one age
-              class to the right per day and lose nine units on day seven. Even optimal play
-              spoils stock — the optimum is not zero waste.
+              One of the 128 demand paths (probability 1/128), selected from the full set to illustrate the inventory dynamics. An order of 22 units on day three coincides with demand of four units. The remaining batch ages each day and nine units expire on day seven. Even the optimal policy can incur spoilage.
             </figcaption>
           </figure>
 
@@ -298,12 +218,12 @@
 
       <div class="note-cite">
         <h3>Cite this note</h3>
-        <p class="note-cite-line">Kavoosi, A. (2026). &ldquo;Perishable Inventory: Age-Tracked Dynamics Under Non-Stationary Demand.&rdquo; <em>Research notes</em>. https://akavosi.github.io/blog/posts/perishable-inventory-age-tracked.html</p>
+        <p class="note-cite-line">Kavoosi, A. (2026). &ldquo;Perishable Inventory: Age-Tracked Dynamics.&rdquo; <em>Research notes</em>. https://akavosi.github.io/blog/posts/perishable-inventory-age-tracked.html</p>
         <div class="note-cite-box">
           <button class="note-cite-copy" type="button">Copy</button>
           <pre>@misc{kavoosi2026perishable,
   author = {Kavoosi, Artin},
-  title  = {Perishable Inventory: Age-Tracked Dynamics Under Non-Stationary Demand},
+  title  = {Perishable Inventory: Age-Tracked Dynamics},
   year   = {2026},
   note   = {Personal research notes, informal, not peer-reviewed},
   url    = {https://akavosi.github.io/blog/posts/perishable-inventory-age-tracked.html}
