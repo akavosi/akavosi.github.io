@@ -7,10 +7,9 @@
 
   <title>Ant Colony Optimization — Artin Kavoosi</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A from-scratch Elitist Ant System searching a 17-city instance with a provable answer, engineered and visualized so watching pheromone concentrate into the optimal tour is the whole point.">
+  <meta name="description" content="An Elitist Ant System on a 17-city Traveling Salesman instance, with pheromone dynamics and convergence compared against the exact optimum.">
   <meta name="theme-color" content="#ffffff">
   <script>/* Theme boot: apply the saved theme before first paint (see themes.js) */(function(){var d=document.documentElement,t,s;try{t=localStorage.getItem("ak-site-theme");s=localStorage.getItem("ak-site-scheme")}catch(e){}if(!/^[a-z0-9-]{1,40}$/.test(t||"")){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tokyo-night":"original";s=t=="original"?"light":"dark"}d.setAttribute("data-theme",t);d.setAttribute("data-scheme",s=="dark"?"dark":"light")})()</script>
-  <link rel="alternate" type="application/rss+xml" title="Artin Kavoosi — Research Notes" href="../feed.xml">
 
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
   <link rel="shortcut icon" type="image/png" href="../../favicon.png">
@@ -66,23 +65,19 @@
             <img src="../assets/ant-colony-optimization/aco_pheromone_3d_hero.png" alt="A 3D bar chart of a 17x17 pheromone matrix: a nearly-flat field of low bars with seventeen tall gold spikes standing out, corresponding to the edges of the optimal tour.">
           </div>
           <div class="post-hero-text">
-            <span class="post-meta">Technical Note &middot; Operations Research / Visualization<span class="series-badge">OR Visualizations series &middot; Part 2 of 3</span></span>
+            <span class="post-meta">Technical note &middot; July 2026<span class="series-badge">OR Visualizations &middot; Part 2 of 3</span></span>
             <h1>Ant Colony Optimization</h1>
-            <p class="post-tagline">No map. No memory but the trail itself.</p>
+            <p class="post-tagline">Learning a route through shared pheromone trails.</p>
           </div>
         </div>
 
         <div class="note-abstract">
           <span class="note-abstract-label">Abstract</span>
-          <p>A from-scratch Elitist Ant System searches a 17-city Traveling Salesman instance small
-            enough to solve exactly, so every claim about convergence in this post is checked
-            against a provable answer rather than "whatever the colony settled on." Every part of
-            the accompanying visualization is designed to make one thing visible: 272 candidate
-            edges quietly evaporating while the 17 that matter get louder.</p>
+          <p>This note follows a from-scratch implementation of the Elitist Ant System on a 17-city Traveling Salesman instance. An exact solution provides a reference for the convergence results. The visualizations show pheromone concentrating on the edges of the best tour as competing routes lose reinforcement.</p>
           <div class="note-abstract-tags">
             <span class="tag-pill">Ant Colony Optimization</span>
             <span class="tag-pill">Metaheuristics</span>
-            <span class="tag-pill">~10 min read</span>
+            <span class="tag-pill">~8 min read</span>
           </div>
         </div>
 
@@ -94,88 +89,42 @@
         <div class="post-article-body">
 
           <p>
-            An ant laying pheromone has no plan. It isn't comparing routes, weighing tradeoffs, or
-            remembering yesterday's trip — it's walking, semi-randomly, and leaving a chemical trail
-            as it goes. A colony solving the Traveling Salesman Problem is thousands of these
-            memory-less walks, repeated, with slightly-shorter walks leaving slightly-stronger
-            trails. That a good tour emerges from this — with no individual ant ever "finding" it —
-            is the entire premise of Ant Colony Optimization, and the second entry in this
-            <a href="genetic-algorithm-evolution.html">visualization series</a> after last time's
-            genetic algorithm.
+            Individual ants do not compare complete routes or remember previous trips; they move probabilistically and leave a chemical trail. In the Traveling Salesman Problem, this idea becomes a collection of repeated walks in which shorter tours receive stronger reinforcement. A colony can discover a good tour through this shared information, without a centralized search. This is the second entry in the <a href="genetic-algorithm-evolution.html">visualization series</a>, following the genetic algorithm.
           </p>
 
           <p>
-            This post walks through a from-scratch implementation of Elitist Ant System solving a
-            17-city instance, sized deliberately so an exact
-            <a href="https://en.wikipedia.org/wiki/Held%E2%80%93Karp_algorithm">Held-Karp</a>
-            solver can compute the true optimal tour — every convergence claim in this post is
-            checked against that provable answer, not against whatever the colony happened to
-            settle on.
+            The implementation uses Elitist Ant System on a 17-city instance. I chose this size so the <a href="https://en.wikipedia.org/wiki/Held%E2%80%93Karp_algorithm">Held-Karp</a> algorithm could compute an exact optimum, providing a reliable benchmark for the search.
           </p>
 
           <figure class="post-figure">
             <img src="../assets/ant-colony-optimization/aco_evolution_blog.gif" alt="Animated graph of 17 cities. Ants walk along glowing pheromone edges as a gold polyline, the best-known tour, gradually shortens and simplifies into a clean loop.">
             <figcaption>
-              17 cities, 24 ants, seeded run. Gold is the best tour found so far; edge brightness is
-              pheromone, drawn only where it's actually risen above the starting baseline. Full
-              resolution and an MP4 version are in the <a href="#code-and-reproducibility">code
+              17 cities, 24 ants, seeded run. Gold indicates the best tour found so far. Edge brightness represents pheromone above its initial level. Full-resolution files and an MP4 are available in the <a href="#code-and-reproducibility">code
               repository</a>.
             </figcaption>
           </figure>
 
           <p>
-            The rest of this post explains how a colony with no global view ends up converging on a
-            single, provably-optimal answer — and why, just like last time, the honest hyperparameters
-            made that happen almost immediately, which turned out to be a worse story than a slower,
-            more deliberately-tuned one.
+            The first version reached the optimum too quickly for the animation to show much of the search. The following sections explain the algorithm and the parameter changes that made the learning process easier to observe.
           </p>
 
           <h2>The idea, before the machinery</h2>
           <p>
-            The Traveling Salesman Problem asks for the shortest closed route visiting every city
-            exactly once. It's short to state and expensive to solve exactly — the number of
-            distinct tours grows factorially, and no known algorithm solves every instance quickly.
-            Ant Colony Optimization doesn't try to solve it exactly. It treats "build a plausible
-            tour" as something many cheap, independent, slightly-random agents can do in parallel,
-            and lets a shared, slowly-updated signal — pheromone — accumulate wherever those
-            cheap attempts tend to agree.
+            The Traveling Salesman Problem asks for the shortest closed route that visits each city exactly once. Although easy to state, it is difficult to solve exactly: the number of distinct tours grows factorially. Ant Colony Optimization instead relies on inexpensive, independent agents that construct candidate tours in parallel. A shared, gradually updated pheromone signal reinforces edges that recur in promising tours.
           </p>
           <p>
-            The biological mechanism this borrows from is called <strong>stigmergy</strong>:
-            coordination through the environment rather than through direct communication. No ant
-            tells another ant anything. Each one only ever reacts to pheromone it finds already on
-            the ground, left by ants it will never interact with directly. It's a strange amount of
-            structure to get from agents that, individually, are doing something close to a random
-            walk.
+            The biological mechanism is known as <strong>stigmergy</strong>: coordination through the environment rather than direct communication. Each ant reacts to trails left by others. This indirect exchange allows coordinated behavior to emerge from individually simple actions.
           </p>
 
           <h2>From ants to pheromone</h2>
           <p>
-            Each iteration, every ant in the colony builds a complete tour, city by city, choosing
-            its next stop probabilistically: stronger pheromone on an edge makes it more likely to
-            be chosen, and a built-in <strong>nearness heuristic</strong> — closer cities are
-            inherently more attractive, independent of pheromone — helps even a totally
-            inexperienced colony build reasonable-looking tours from the very first iteration. Once
-            every ant has finished, pheromone <strong>evaporates</strong> everywhere (a fixed
-            fraction is simply removed), and then every ant <strong>deposits</strong> fresh
-            pheromone along its own tour, in inverse proportion to that tour's length. Shorter tours
-            deposit more. That's the entire learning signal.
+            At each iteration, every ant constructs a complete tour, choosing its next city probabilistically. An edge with stronger pheromone is more likely to be selected. A <strong>nearness heuristic</strong> favors nearby cities independently of pheromone, helping the colony construct reasonable initial tours. Once all ants finish, pheromone <strong>evaporates</strong> on every edge by a fixed fraction. Each ant then <strong>deposits</strong> pheromone along its tour in inverse proportion to its length. Shorter tours receive more reinforcement.
           </p>
           <p>
-            Left alone, this is called <em>Ant System</em>. The <strong>Elitist</strong> variant
-            used here adds one more step: the single best tour found so far gets an
-            <em>extra</em> deposit, every iteration, regardless of whether that iteration's ants
-            happened to rediscover it. It's the direct analogue of elitism in the genetic algorithm
-            post — not just "protect the best answer from being lost," but actively keep
-            reinforcing the specific choices that produced it.
+            This is the basic <em>Ant System</em>. The <strong>Elitist</strong> variant used here adds an <em>extra</em> deposit to the best tour found so far at every iteration, whether or not the current colony rediscovers it. Like elitism in genetic algorithms, this preserves information about the strongest solution; here it also reinforces the choices that produced it.
           </p>
           <p>
-            Evaporation is doing more work here than it might look like. Without it, pheromone can
-            only ever accumulate, and whichever tour an early, lucky ant stumbles onto gets
-            reinforced forever regardless of whether a shorter one exists nearby. Evaporation is
-            what lets the colony change its mind — it's the mechanism behind the same
-            exploration/exploitation tension the genetic algorithm post spent a lot of time on, just
-            implemented as forgetting instead of mutation.
+            Evaporation allows the colony to reconsider earlier choices. Without it, pheromone would continually accumulate and a tour discovered early could continue to dominate even when shorter routes exist. Whereas mutation helps genetic algorithms explore, evaporation gives ant colonies a way to forget past reinforcement.
           </p>
 
           <h2>The loop, formally</h2>
@@ -191,35 +140,16 @@
           <div class="thm-box">
             <span class="thm-label">The random-proportional rule</span>
             <p>
-              From city \(i\), the probability of moving to unvisited city \(j\) is proportional to
-              \(\tau_{ij}^{\alpha} \cdot \eta_{ij}^{\beta}\), where \(\tau_{ij}\) is pheromone and
-              \(\eta_{ij} = 1/d_{ij}\) is the nearness heuristic. \(\alpha\) and \(\beta\) control how
-              strongly each signal matters; \(\beta = 0\) makes the colony ignore distance entirely
-              and rely on pheromone alone, which — on this project's instance, within a generous
-              iteration budget — never finds the optimum at all. The nearness heuristic isn't a
-              minor convenience here; it's load-bearing.
+              From city \(i\), the probability of choosing an unvisited city \(j\) is proportional to \(\tau_{ij}^{\alpha} \cdot \eta_{ij}^{\beta}\), with pheromone \(\tau_{ij}\) and nearness heuristic \(\eta_{ij} = 1/d_{ij}\). The parameters \(\alpha\) and \(\beta\) set their relative influence. When \(\beta = 0\), the colony ignores distance and uses pheromone alone. On this instance, it failed to find the optimum within the iteration budget tested, illustrating how important the nearness heuristic is here.
             </p>
           </div>
 
           <h2>A city layout with a provable answer</h2>
           <p>
-            Seventeen cities is a deliberately small instance. Held-Karp dynamic programming solves
-            it exactly in about two seconds — trivial as a one-time cost, even though its
-            \(O(2^n n^2)\) complexity makes it impractical well before \(n=25\). That exactness is
-            what lets every chart in this post plot a genuine <em>gap to the true optimum</em>
-            rather than a gap to "the best this particular run happened to find," which is the same
-            device the genetic algorithm post used with Rastrigin's known analytic minimum.
+            I chose seventeen cities so Held-Karp dynamic programming could solve the instance exactly in about two seconds. Its \(O(2^n n^2)\) complexity makes the exact approach impractical well before \(n=25\), but on this instance it provides a useful benchmark. The convergence plots therefore report the <em>gap to the true optimum</em>, as in the genetic algorithm note with Rastrigin’s analytic minimum.
           </p>
           <p>
-            The first working version of this project solved the instance in 2 to 13 iterations,
-            on every one of ten seeds tried. That's an excellent result and a bad animation, for the
-            same reason as last time: a long, visually static tail once nothing is left to discover.
-            A parameter sweep isolated the cause quickly — <code>beta</code> was doing almost all of
-            the work. At <code>beta=3</code>, the nearness heuristic alone builds near-optimal tours
-            before pheromone has contributed anything, so there's barely any learning left to watch
-            happen. Lowering it to <code>0.7</code> (forcing more genuine reliance on accumulated
-            pheromone) and lowering the elitist bonus from 4 to 1 (a gentler reinforcement) pushed
-            convergence into a 16-to-121-iteration range, reliably, across 20 seeds swept.
+            Across ten seeds, the first implementation reached the optimum in 2 to 13 iterations. Numerically this was a good result, but most of the animation showed little change after convergence. The parameter sweep identified <code>beta</code> as the main reason: at <code>beta=3</code>, the nearness heuristic constructs near-optimal tours before pheromone has much influence. Lowering it to <code>0.7</code> and reducing the elitist bonus from 4 to 1 extended convergence to 16–121 iterations across 20 seeds, making the contribution of pheromone easier to observe.
           </p>
           <p>
             The seed used throughout this post converges at iteration 54, and its middle section is
@@ -262,10 +192,7 @@
 
           <h2>In three dimensions</h2>
           <p>
-            TSP has no continuous landscape the way a fitness function does, so a rotating terrain
-            shot wouldn't mean anything here. What <em>is</em> a genuinely three-dimensional object
-            is the pheromone matrix itself: a value for every pair of cities, which a 3D bar chart
-            renders directly — two city indices as the base plane, pheromone level as height.
+            Unlike a continuous fitness function, TSP does not have a terrain that can be meaningfully drawn as a surface. What <em>is</em> three-dimensional is a bar-chart representation of the pheromone matrix: the two city indices define the base plane and each bar’s height represents its pheromone value.
           </p>
 
           <figure class="post-figure figure-wide">
@@ -279,28 +206,12 @@
           </figure>
 
           <p>
-            Building this surfaced a genuine, if narrower, version of a problem the genetic algorithm
-            project also ran into with 3D rendering: getting the "important" bars to actually render
-            in front of the background ones required an explicit draw order (background first, gold
-            last) rather than trusting matplotlib to sort a mix of ~270 bars by depth correctly on
-            its own. The fix followed directly from the lesson learned last time —
-            <code>ax.computed_zorder = False</code> plus deliberate draw order — which is exactly
-            why that fix was pulled into this series' shared <code>theme.py</code> instead of being
-            solved twice.
+            The 3D rendering exposed a familiar issue: with roughly 270 bars, matplotlib’s automatic depth sorting did not consistently draw the important bars in front. Drawing the background first and the gold bars last, using <code>ax.computed_zorder = False</code>, resolved the problem. The shared <code>theme.py</code> now contains this solution so the visualization code can be reused.
           </p>
 
           <h2>Implementation notes</h2>
           <p>
-            Three files are byte-for-byte identical to the genetic algorithm project:
-            <code>viz/theme.py</code>, <code>utils/seeding.py</code>, and
-            <code>export/render.py</code>. That's not an aspiration, it's a fact you can check with
-            <code>diff</code> — the reusable framework the first project in this series was
-            designed to leave behind actually got reused, unmodified, the first time it had the
-            chance to be. The single exception is <code>setup_3d_axes</code>, which lived inside a
-            landscape-specific module in the first project (despite being fully generic) until this
-            project needed it too; it now lives in the shared <code>theme.py</code>, and that fix
-            was carried backward into the genetic algorithm project as well, so both copies stay
-            identical.
+            Three files are identical to their counterparts in the genetic algorithm project: <code>viz/theme.py</code>, <code>utils/seeding.py</code>, and <code>export/render.py</code>. This can be checked with <code>diff</code>. One function, <code>setup_3d_axes</code>, had originally lived in a landscape-specific module even though it was generic. Moving it to the shared <code>theme.py</code> and applying the same change to the earlier project keeps both implementations consistent.
           </p>
 
           <h2>Computational complexity</h2>
@@ -317,23 +228,10 @@
 
           <h2>Strengths and weaknesses</h2>
           <p>
-            The strengths: no derivative or convexity assumption needed (same as the genetic
-            algorithm), naturally suited to graph and routing problems where the search space is
-            inherently combinatorial rather than continuous, trivially parallelizable across ants
-            within an iteration, and the elitist mechanism gives the same monotonic best-ever
-            guarantee as elitism did last time, despite the underlying search remaining stochastic.
+            ACO requires neither derivatives nor convexity and is particularly suited to combinatorial problems such as routing. Tour construction can run in parallel across ants within an iteration. Elitist tracking also ensures that the best tour found so far is retained despite the stochastic search.
           </p>
           <p>
-            The weaknesses, again demonstrated rather than just asserted: convergence speed is
-            wildly hyperparameter-sensitive — 2 iterations or 121, same algorithm, same instance,
-            differing only in <code>beta</code> and the elitist weight — and the nearness heuristic
-            that makes this instance tractable is itself a form of problem-specific engineering that
-            won't exist for every combinatorial problem ACO gets applied to. Removing it
-            (<code>beta=0</code>) meant the colony never found the true optimum within a generous
-            budget on this exact instance. ACO also inherits the general metaheuristic weakness of
-            no convergence guarantee in bounded time, though the Elitist variant's monotonic
-            best-ever tracking means it degrades gracefully rather than catastrophically — you
-            always keep the best answer found, even if you can't guarantee how good that answer is.
+            Convergence speed remains sensitive to hyperparameters: the same instance and algorithm took between 2 and 121 iterations as <code>beta</code> and the elitist weight changed. The nearness heuristic is problem-specific; without it (<code>beta=0</code>), the colony did not reach the true optimum within the tested budget. ACO offers no general guarantee of finding an optimal solution within a fixed budget, although keeping the best tour ensures that progress is not lost.
           </p>
 
           <h2>Extensions</h2>
