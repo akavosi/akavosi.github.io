@@ -16,8 +16,11 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0, rootMargin: "0px 0px -5% 0px" }
     );
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js-ready");
+    }
     sections.forEach(function (s) { io.observe(s); });
   } else {
     // No IntersectionObserver support: just show everything.
@@ -71,7 +74,7 @@
   for (var i = 0; i < imgs.length; i++) {
     imgs[i].addEventListener("error", (function (img) {
       return function () {
-        var container = img.closest(".post-figure, .post-hero-art, .card-thumb, .notebook-card-thumb, .series-thumb");
+        var container = img.closest(".post-figure, .post-hero-art, .card-thumb, .notebook-card-thumb, .series-thumb, .interactive-home-thumb, .research-feature-art, .notebook-lead-art");
         if (container) {
           container.classList.add("img-fallback");
         } else {
