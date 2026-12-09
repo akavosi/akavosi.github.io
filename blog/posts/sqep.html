@@ -10,7 +10,6 @@
   <meta name="description" content="A stochastic, elimination-based variant of the n-queens problem: an MDP formulation, a provable approximation guarantee for a greedy heuristic, and a MIP for the deterministic case.">
   <meta name="theme-color" content="#ffffff">
   <script>/* Theme boot: apply the saved theme before first paint (see themes.js) */(function(){var d=document.documentElement,t,s;try{t=localStorage.getItem("ak-site-theme");s=localStorage.getItem("ak-site-scheme")}catch(e){}if(!/^[a-z0-9-]{1,40}$/.test(t||"")){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tokyo-night":"original";s=t=="original"?"light":"dark"}d.setAttribute("data-theme",t);d.setAttribute("data-scheme",s=="dark"?"dark":"light")})()</script>
-  <link rel="alternate" type="application/rss+xml" title="Artin Kavoosi — Research Notes" href="../feed.xml">
 
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png">
   <link rel="shortcut icon" type="image/png" href="../../favicon.png">
@@ -68,9 +67,9 @@
               <img src="../assets/sqep/queen-hero.png" alt="A wood-carved queen chess piece wearing sunglasses and holding a gold pistol, styled as a playful mascot for the paper.">
             </div>
             <div class="post-hero-text">
-              <span class="post-meta">Working paper &middot; Operations Research / MDPs<span class="series-badge">SQEP series &middot; Overview</span></span>
+              <span class="post-meta">Research note &middot; July 2026<span class="series-badge">SQEP series &middot; Part 1 of 3</span></span>
               <h1>Stochastic Queens Elimination</h1>
-              <p class="post-tagline">Queens don't compete. They eliminate.</p>
+              <p class="post-tagline">Sequential elimination on a stochastic queens board.</p>
               <a class="doi-link hero-preprint-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7091398" target="_blank" rel="noopener">
                 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 <span>Preprint on SSRN</span>
@@ -87,7 +86,7 @@
               <span class="tag-pill">Markov Decision Processes</span>
               <span class="tag-pill">Combinatorial Optimization</span>
               <span class="tag-pill">Approximation Guarantees</span>
-              <span class="tag-pill">~8 min read</span>
+              <span class="tag-pill">~5 min read</span>
             </div>
           </div>
 
@@ -99,20 +98,11 @@
           <div class="post-article-body">
 
             <p>
-              The classical <em>n</em>-queens puzzle asks how to place <em>n</em> queens on a board so that no two
-              attack each other; a static, deterministic question with a fixed answer (92 solutions for
-              <em>n</em> = 8). This paper asks a different kind of question: what if the queens are already on
-              the board, already attacking each other, and one by one they start eliminating their rivals; 
-              but every elimination attempt only succeeds with some probability <em>p</em>? Who should
-              act, and in what order, to clear the board as efficiently as possible?
+              The classical <em>n</em>-queens puzzle asks how to place <em>n</em> queens on a board without attacks between them, a static and deterministic problem (92 solutions for <em>n</em> = 8). Here the queens are already on the board, and attacks occur sequentially with success probability <em>p</em>. The decision is which queen to activate at each step so conflicts are resolved efficiently.
             </p>
 
             <p>
-              We may call this the <strong>Stochastic Sequential Queens Elimination Problem (S-SQEP)</strong>. It turns
-              a combinatorial placement puzzle into a sequential decision problem, where an activation policy chooses
-              which queen acts next, that queen simultaneously attacks every rival in its unblocked line of
-              sight, and each attack independently succeeds with probability <em>p</em>. The goal is to minimize
-              the expected cumulative number of conflicts along the way; not just at the end.
+              The <strong>Stochastic Sequential Queens Elimination Problem (S-SQEP)</strong> turns the placement puzzle into a sequential decision problem. A policy selects the next queen to activate, and that queen simultaneously attacks every rival in its unblocked line of sight. Each attack succeeds independently with probability <em>p</em>. The objective is to minimize expected cumulative conflicts over the entire process.
             </p>
 
             <figure class="post-figure">
@@ -126,30 +116,17 @@
             </figure>
 
             <p>
-              Prefer driving the trajectory yourself instead of watching one fixed run? There's an
-              <a href="sqep-interactive.html">interactive companion post</a> where you can pick the policy and
-              the kill probability <em>p</em>, step through activations one at a time, and watch the cumulative
-              cost race against the exact optimal value.
+              The <a href="sqep-interactive.html">interactive companion post</a> lets you select a policy and kill probability <em>p</em>, step through the activations, and compare the cumulative cost with the exact optimal value.
             </p>
 
             <h2>Why the multi-kill structure matters</h2>
             <p>
-              The key modeling twist is that activation is a <strong>simultaneous multi-kill event</strong>. When a
-              queen is activated, every queen in its unblocked neighborhood is attacked at once, each
-              independently; so a single step can eliminate zero, one, or several rivals together. This is
-              different from sequential single-target capture models, where an activated agent removes exactly
-              one opponent. The multi-kill structure creates combinatorial dependence between conflict pairs
-              and a much richer space of transitions, which is what makes the problem interesting as an MDP
-              rather than a simple shortest-path recursion.
+              Activation is a <strong>simultaneous multi-kill event</strong> event: every queen in the acting queen’s unblocked neighborhood is attacked, independently of the others. A step may eliminate zero, one or several rivals, unlike a single-target capture model in which each activation removes exactly one opponent. This creates a richer transition structure and dependence between conflict pairs.
             </p>
 
             <h2>Formulating it as an MDP</h2>
             <p>
-              The board state is the surviving set of queens together with their (fixed) positions. The
-              <em>conflict count</em> of a state, written \(\kappa(s)\), counts the unordered pairs of queens
-              that can still attack each other with a clear line of sight. A policy \(\pi\) incurs the current
-              conflict count as a stage cost at every step, and the process stops once the board reaches a
-              conflict-free state. The objective is the total expected conflict incurred along the way:
+              The state records the surviving queens and their fixed positions. The <em>conflict count</em> of a state, denoted \(\kappa(s)\), counts unordered pairs that attack each other along a clear line of sight. A policy \(\pi\) incurs the current conflict count at each step. The process stops upon reaching a conflict-free state. The objective is the expected cumulative conflict cost:
             </p>
 
             <div class="thm-box">
@@ -161,36 +138,23 @@
                 \]
               </p>
               <p>
-                Here \(\tau\) is the (random) stopping time at which the board becomes conflict-free. Minimizing
-                \(\Psi\) means caring about the whole trajectory, not only how many queens are left when the
-                process ends.
+                The random stopping time \(\tau\) marks the first conflict-free state. Minimizing \(\Psi\) therefore accounts for all conflicts incurred along the trajectory, rather than only the final state.
               </p>
             </div>
 
             <p>
-              The paper shows this process always terminates, where under any policy that never wastes a turn on an
-              idle queen (an <em>admissible</em> policy), the board reaches a conflict-free state almost surely,
-              with expected stopping time at most \((n-1)/p\). On the finite reachable state space, the problem
-              satisfies the standard stochastic-shortest-path regularity conditions, which gives existence of an
-              optimal stationary deterministic policy and a Bellman optimality equation in the usual sense.
+              Under a policy that never activates an idle queen (an <em>admissible</em> policy), the process reaches a conflict-free state almost surely, with expected stopping time at most \((n-1)/p\). On the finite reachable state space, the stochastic-shortest-path regularity conditions yield an optimal stationary deterministic policy and the corresponding Bellman optimality equation.
             </p>
 
             <h2>The obvious heuristic isn't optimal</h2>
             <p>
-              A natural first guess is to always activate whichever queen currently threatens the most
-              rivals; a greedy-by-degree policy. It turns out this is provably suboptimal for \(p \lt 1\):
-              the paper gives an explicit four-queen configuration where activating the highest-degree queen
-              leaves a strictly larger expected cost than activating a lower-degree one, because degree alone
-              ignores how much overlap there is between a queen's targets and the rest of the conflict graph.
-              Getting the trade-off right requires looking at the entire trajectory cost, not just the
-              immediate neighborhood size.
+              A natural heuristic activates a queen with the most threatened rivals. The paper shows that greedy-by-degree is suboptimal for \(p \lt 1\), using a four-queen configuration in which two maximum-degree queens tie but one activation leads to a strictly larger expected cost. Current degree alone cannot distinguish the consequences of unblocking attack lines, as the interactive counterexample illustrates.
             </p>
 
             <h2>Adaptive Coverage Greedy (ACG)</h2>
             <p>
-              To fix this, the paper introduces <strong>Adaptive Coverage Greedy (ACG)</strong>: instead of
-              maximizing raw degree, ACG activates the queen that maximizes the <em>expected one-step conflict
-              reduction</em>,
+              The paper introduces <strong>Adaptive Coverage Greedy (ACG)</strong>, which selects the queen maximizing the <em>expected one-step conflict
+              reduction</em> instead of maximizing raw degree:
             </p>
 
             <div class="thm-box">
@@ -201,16 +165,12 @@
                 \]
               </p>
               <p>
-                which has a clean closed form: a conflict pair contributes \(1-(1-p)^2\) to the score if
-                <em>both</em> its queens are in the acting queen's neighborhood, exactly \(p\) if only one is,
-                and \(0\) otherwise. This closed form is what lets ACG correctly discount the double-counting
-                that trips up the plain greedy-by-degree rule.
+                The score has a closed form. A conflict pair contributes \(1-(1-p)^2\) if <em>both</em> queens belong to the acting queen’s neighborhood, \(p\) if only one belongs to it, and \(0\) otherwise. This accounts for overlapping targets rather than counting both eliminations separately.
               </p>
             </div>
 
             <p>
-              The central theoretical result is that ACG comes with a provable performance guarantee, not just
-              good empirical behavior:
+              ACG also has a theoretical performance guarantee:
             </p>
 
             <div class="thm-box">
@@ -222,11 +182,7 @@
                 \]
               </p>
               <p>
-                The proof rests on a gain lower bound; a pigeonhole argument on the attack graph shows
-                that the best available score is always at least \(\tfrac{2p}{n}\kappa(s)\); which turns
-                into a geometric decay bound on the expected conflict count and, after summing over the
-                trajectory, the ratio above. The bound is tight: it is approached exactly when the conflict
-                graph looks like a perfect matching and \(p \to 0^+\).
+                The proof uses a lower bound on gain. A pigeonhole argument on the attack graph gives a best available score of at least \(\tfrac{2p}{n}\kappa(s)\), leading to geometric decay in the expected conflict count. Summing that bound over the trajectory yields the ratio above. The bound is approached when the conflict graph resembles a perfect matching and \(p \to 0^+\).
               </p>
             </div>
 
@@ -251,33 +207,18 @@
             <figure class="post-figure">
               <img src="../assets/sqep/fig_acg_bound.png" alt="Log-scale plot comparing ACG's empirical expected cost against the exact optimum and against the theoretical n over 2p bound, showing the bound is valid but loose in this regime.">
               <figcaption>
-                The empirical check of the approximation guarantee: ACG's realized cost (green) sits far below
-                the worst-case \(\tfrac{n}{2p}V^{*}(s_0)\) bound (red, dashed) for this board, and almost exactly
-                on top of the true optimum (blue, dotted); the theorem is a valid but conservative
-                worst-case guarantee, not a tight prediction of typical-case behavior.
+                For this board, ACG’s realized cost (green) lies below the worst-case \(\tfrac{n}{2p}V^{*}(s_0)\) bound (red, dashed) and close to the exact optimum (blue, dotted). The guarantee is conservative on this instance; it is not intended as a typical-case prediction.
               </figcaption>
             </figure>
 
             <h2>The deterministic case, exactly</h2>
             <p>
-              Setting \(p = 1\) collapses S-SQEP to a deterministic elimination problem, for which the paper
-              gives a mixed-integer programming formulation. Binary variables track which queens survive, which
-              queen is activated at each step, and which attacking pairs are currently unblocked, with a set of
-              linear constraints proven to encode the blocking logic exactly. Solving this MIP gives an exact
-              optimal elimination order for \(p=1\) and, since \(\Psi^{\star}(1) \le \Psi^{\star}(p)\) for all
-              \(p \lt 1\), also supplies a valid lower bound usable for pruning in stochastic instances.
+              Setting \(p = 1\) gives a deterministic elimination problem. The mixed-integer formulation uses binary variables to track surviving queens, activations and currently unblocked attacking pairs. Linear constraints encode the blocking logic. Solving this MIP yields an exact optimal order for \(p=1\). Since \(\Psi^{\star}(1) \le \Psi^{\star}(p)\) for all \(p \lt 1\), its value also supplies a lower bound for pruning stochastic instances.
             </p>
 
             <h2>Takeaways</h2>
             <p>
-              Three things I find compelling about this formulation: first, the multi-kill mechanism is a small
-              modeling change with real structural consequences; it's what breaks simple greedy
-              heuristics and forces a genuinely trajectory-aware analysis. Second, ACG shows that you can get a
-              closed-form, cheap-to-compute heuristic that still carries a worst-case approximation guarantee,
-              which is a nice middle ground between exact MDP solving and unprincipled heuristics. Third, the
-              \(n\)-queens board turns out to be a surprisingly clean testbed for this kind of stochastic,
-              elimination-based decision-making; simple enough to reason about exactly for small boards,
-              rich enough that the greedy baseline already fails.
+              The multi-kill mechanism has important structural consequences: it exposes weaknesses of degree-based rules and calls for analysis of the entire trajectory. ACG offers a relatively inexpensive closed-form heuristic with a worst-case approximation guarantee, between exact MDP solution and heuristics without such a bound. The \(n\)-queens board is a useful testbed, since small instances admit exact analysis while still exposing failures of simple greedy policies.
             </p>
 
             <div class="thm-box">
@@ -292,7 +233,7 @@
             <div class="thm-box">
               <span class="thm-label">Related posts</span>
               <p>
-                <a href="sqep-interactive.html">An interactive S-SQEP policy simulator</a> &mdash; step through
+                <a href="sqep-interactive.html">An Interactive S-SQEP Policy Simulator</a> &mdash; step through
                 Random-admissible, Greedy-degree, and ACG yourself on the same instance used above, and watch
                 each one race against the exact optimum.
               </p>
@@ -308,12 +249,12 @@
         <span class="series-nav-label">SQEP Series</span>
         <ol class="series-nav-parts">
           <li class="is-current"><span class="series-part-num">01</span><span>Overview</span></li>
-          <li><span class="series-part-num">02</span><a href="sqep-interactive.html">Interactive companion</a></li>
-          <li><span class="series-part-num">03</span><a href="sqep-counterexample.html">Counterexample, interactively</a></li>
+          <li><span class="series-part-num">02</span><a href="sqep-interactive.html">Policy simulator</a></li>
+          <li><span class="series-part-num">03</span><a href="sqep-counterexample.html">Greedy-degree counterexample</a></li>
         </ol>
         <div class="series-nav-pager">
           <span class="series-nav-none">&larr; Previous</span>
-          <a href="sqep-interactive.html">Next: Interactive companion &rarr;</a>
+          <a href="sqep-interactive.html">Next: Policy simulator &rarr;</a>
         </div>
       </nav>
 
