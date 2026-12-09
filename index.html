@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <title>Artin Kavoosi — Operations Research &amp; Reinforcement Learning</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="qWkISiHsjcjL6qno61SncezBY15m0ONMcnDaO63H0Ao" name="google-site-verification">
+<meta content="qWkISiHsjcjL6qno61SncezBY15m0ONMcnDaO63H0Ao" name="google-site-verification"/>
 <meta content="Academic homepage of Artin (Alireza) Kavoosi, an M.Sc. candidate at the University of Tehran working on operations research, reinforcement learning, supply chain optimization, and decision-making under uncertainty." name="description"/>
 <meta content="#ffffff" name="theme-color"/>
 <script>/* Theme boot: apply the saved theme before first paint (see themes.js) */(function(){var d=document.documentElement,t,s;try{t=localStorage.getItem("ak-site-theme");s=localStorage.getItem("ak-site-scheme")}catch(e){}if(!/^[a-z0-9-]{1,40}$/.test(t||"")){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tokyo-night":"original";s=t=="original"?"light":"dark"}d.setAttribute("data-theme",t);d.setAttribute("data-scheme",s=="dark"?"dark":"light")})()</script>
@@ -47,15 +47,11 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
 <link href="style.css" rel="stylesheet"/>
 <link rel="stylesheet" href="themes.css">
-</meta></head>
-<body>
-<script>
-    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-ready');
-    }
-  </script>
+<link rel="stylesheet" href="homepage-research.css">
+</head>
+<body class="homepage">
 <div aria-hidden="true" class="scroll-progress" id="scroll-progress"></div>
-<a class="skip-link" href="#projects">Skip to content</a>
+<a class="skip-link" href="#top">Skip to content</a>
 <div aria-hidden="true" class="grain"></div>
 <header class="site-header">
 <div class="header-inner">
@@ -70,7 +66,7 @@
 </nav>
 </div>
 </header>
-<nav aria-label="Section navigation" class="section-rail"><a href="#projects"><span class="rail-num">01</span><span class="rail-label">Projects</span></a><a href="#interactive-work"><span class="rail-num">02</span><span class="rail-label">Interactive</span></a><a href="#publications"><span class="rail-num">03</span><span class="rail-label">Publications</span></a><a href="#notebook"><span class="rail-num">04</span><span class="rail-label">Notes</span></a><a href="#background"><span class="rail-num">05</span><span class="rail-label">Background</span></a><a href="#contact"><span class="rail-num">06</span><span class="rail-label">Contact</span></a></nav>
+<nav aria-label="Section navigation" class="section-rail"><a href="#research-interests"><span class="rail-num">01</span><span class="rail-label">Research</span></a><a href="#projects"><span class="rail-num">02</span><span class="rail-label">Selected work</span></a><a href="#interactive-work"><span class="rail-num">03</span><span class="rail-label">Lab</span></a><a href="#publications"><span class="rail-num">04</span><span class="rail-label">Publications</span></a><a href="#notebook"><span class="rail-num">05</span><span class="rail-label">Notes</span></a><a href="#background"><span class="rail-num">06</span><span class="rail-label">Journey</span></a><a href="#contact"><span class="rail-num">07</span><span class="rail-label">Contact</span></a></nav>
 <main class="page" id="top">
 <div class="page-inner">
 <section class="hero" id="about">
@@ -84,31 +80,56 @@
 <a aria-label="ORCID" href="https://orcid.org/0009-0002-1033-5480" rel="noopener" target="_blank" title="ORCID"><i aria-hidden="true" class="fa-brands fa-orcid"></i></a>
 </div>
 <div class="hero-links-list">
-<nav aria-label="Quick links" class="hero-jump"><a href="#projects">Projects</a><a href="#interactive-work">Interactive</a><a href="blog/index.html">Notes</a><a href="blog/soft-computing.html">Soft Computing</a><a href="cv.pdf" rel="noopener" target="_blank">CV</a></nav>
+<nav aria-label="Quick links" class="hero-jump"><a href="#research-interests">Research</a><a href="#projects">Projects</a><a href="#interactive-work">Lab</a><a href="blog/index.html">Notes</a><a href="blog/soft-computing.html">Soft Computing</a><a href="cv.pdf" rel="noopener" target="_blank">CV</a></nav>
 <p class="hero-contact-line">
                 Email: <a href="mailto:alireza.kavoosi@ut.ac.ir">alireza.kavoosi@ut.ac.ir</a>
 </p>
 </div>
 </div>
-<div class="hero-intro"><h1>Artin (Alireza) Kavoosi</h1><p class="hero-bio">I am an M.Sc. candidate in System Modeling and Data Analytics at the University of Tehran, working on decision-making under uncertainty, reinforcement learning, and optimization for perishable and safety-critical supply chains. My work spans dynamic pricing, inventory control, and combinatorial optimization, with an emphasis on methods that are theoretically grounded and useful in practice.</p><div aria-label="Primary actions" class="hero-actions">
-<a class="hero-action is-primary" href="#projects">Selected work ↓</a>
+<div class="hero-intro"><h1>Artin (Alireza) Kavoosi</h1><p class="hero-tagline">Operations research · Optimization · Machine learning</p><p class="hero-bio">I am an M.Sc. candidate in System Modeling and Data Analytics at the University of Tehran. My research focuses on the theory and design of optimization and learning methods for decision-making under uncertainty, with applications to pricing, inventory control and other complex decision systems.</p><div aria-label="Primary actions" class="hero-actions">
+<a class="hero-action is-primary" href="#research-interests">Explore research ↓</a>
 <a class="hero-action" href="blog/index.html">Research notes</a>
 <a class="hero-action" href="blog/soft-computing.html">Soft Computing files</a>
 <a class="hero-action" href="cv.pdf" rel="noopener" target="_blank">CV ↗</a>
 </div></div>
 </div>
-<div class="news-strip">
-<span class="news-strip-label">News</span>
-<ul><li><span class="news-date">Sep 2026</span>New interactive note: <a href="blog/posts/sqep-counterexample.html"><em>An interactive counterexample to greedy-degree</em></a>.</li><li><span class="news-date">Aug 2026</span>Completed the OR Visualizations series with <a href="blog/posts/simulated-annealing.html"><em>Simulated Annealing</em></a>.</li><li><span class="news-date">Jul 2026</span>Released the <a href="blog/posts/sqep.html"><em>Stochastic Queens Elimination</em></a> preprint and companion materials.</li></ul>
-</div>
+<div class="news-strip homepage-news"><span class="news-strip-label">Latest news</span><div class="homepage-news-content"><ul><li><span class="news-date">Sep 2026</span>New interactive note: <a href="blog/posts/sqep-counterexample.html"><em>An Interactive Counterexample to Greedy-Degree</em></a>.</li></ul><details><summary>Earlier updates</summary><ul><li><span class="news-date">Aug 2026</span>Completed the OR Visualizations series with <a href="blog/posts/simulated-annealing.html"><em>Simulated Annealing</em></a>.</li><li><span class="news-date">Jul 2026</span>Released the <a href="blog/posts/sqep.html"><em>Stochastic Queens Elimination</em></a> preprint and companion materials.</li></ul></details></div></div>
 
 </section>
-<div class="section-thread"><section aria-labelledby="projects-heading" class="section featured-projects" id="projects">
-<div class="section-head"><span class="section-num">01</span><h2 id="projects-heading">Featured Projects</h2></div>
-<ol class="projects-list">
-<li class="project-row project-featured-row">
+<div class="section-thread">
+<!-- Research bridge: conceptual connections, linked to public work. -->
+<section class="section ak-research-bridge" id="research-interests" aria-labelledby="ak-bridge-heading">
+  <div class="section-head"><span class="section-num">01</span><h2 id="ak-bridge-heading">Research Interests</h2></div>
+  <p class="ak-bridge-intro">My research interests lie at the intersection of operations research, mathematical optimization and machine learning, with a focus on adaptive decision-making under uncertainty.</p>
+  <div class="ak-bridge-layout">
+    <div class="ak-bridge-column"><p class="ak-bridge-column-label">Methodologies</p><div class="ak-bridge-nodes"><button type="button" class="ak-node" data-side="method" data-topic="stochastic" data-description="Adaptive policies, stochastic dynamic programming and optimization with uncertain outcomes." data-links="research-sqep research-rl lab-sqep" aria-pressed="false">Stochastic Optimization</button>
+<button type="button" class="ak-node" data-side="method" data-topic="combinatorial" data-description="Discrete structures, approximation algorithms and provable guarantees." data-links="research-sqep lab-maxcut lab-sqep note-greedy" aria-pressed="false">Combinatorial Optimization</button>
+<button type="button" class="ak-node" data-side="method" data-topic="sequential" data-description="Multi-armed bandits, reinforcement learning and the exploration–exploitation trade-off." data-links="research-rl" aria-pressed="false">Sequential Learning</button>
+<button type="button" class="ak-node" data-side="method" data-topic="programming" data-description="Discrete and continuous formulations, exact optimization and decision models." data-links="research-sqep" aria-pressed="false">Mathematical Programming</button></div></div>
+    <div class="ak-bridge-wire" aria-hidden="true"><span class="ak-bridge-column-label">Connector</span><svg viewBox="0 0 100 240" preserveAspectRatio="none" focusable="false"><path data-topic="stochastic" d="M0 30.0 C42 30.0,58 120,100 120"/><path data-topic="combinatorial" d="M0 90.0 C42 90.0,58 120,100 120"/><path data-topic="sequential" d="M0 150.0 C42 150.0,58 120,100 120"/><path data-topic="programming" d="M0 210.0 C42 210.0,58 120,100 120"/></svg></div>
+    <div class="ak-bridge-center"><p class="ak-bridge-column-label">Core research</p><div class="ak-bridge-center-inner"><div class="ak-bridge-focus"><span class="ak-bridge-focus-label">Research focus</span><strong>Decision-making<br>under uncertainty</strong><small>Optimize · Learn · Adapt</small></div></div></div>
+    <div class="ak-bridge-wire ak-bridge-wire--right" aria-hidden="true"><span class="ak-bridge-column-label">Connector</span><svg viewBox="0 0 100 240" preserveAspectRatio="none" focusable="false"><path data-topic="supply" d="M0 120 C42 120,58 30.0,100 30.0"/><path data-topic="revenue" d="M0 120 C42 120,58 90.0,100 90.0"/><path data-topic="human" d="M0 120 C42 120,58 150.0,100 150.0"/><path data-topic="allocation" d="M0 120 C42 120,58 210.0,100 210.0"/></svg></div>
+    <div class="ak-bridge-column"><p class="ak-bridge-column-label">Applications</p><div class="ak-bridge-nodes"><button type="button" class="ak-node" data-side="domain" data-topic="supply" data-description="Inventory systems, replenishment and decisions under uncertain demand." data-links="research-rl lab-inventory" aria-pressed="false">Supply Chains &amp; Logistics</button>
+<button type="button" class="ak-node" data-side="domain" data-topic="revenue" data-description="Dynamic pricing and sequential revenue decisions." data-links="research-rl" aria-pressed="false">Revenue Management</button>
+<button type="button" class="ak-node" data-side="domain" data-topic="human" data-description="Human–algorithm interaction, information acquisition and decision support." data-links="" aria-pressed="false">Human–AI Collaboration</button>
+<button type="button" class="ak-node" data-side="domain" data-topic="allocation" data-description="Adaptive allocation of finite resources across uncertain opportunities." data-links="" aria-pressed="false">Resource Allocation</button></div></div>
+  </div>
+  <div class="ak-bridge-detail">
+    <div class="ak-bridge-detail-header"><span class="ak-bridge-overline">Explore the connections</span><button type="button" class="ak-bridge-reset" hidden>Clear selection</button></div>
+    <div aria-live="polite" aria-atomic="true"><h3 class="ak-bridge-detail-title">From theory to decision systems</h3><p class="ak-bridge-description">Select a methodology or application to explore the research questions behind it and discover related public work.</p><ul class="ak-bridge-links" hidden></ul></div>
+    <noscript><p>Interactive exploration requires JavaScript. All research areas are shown above.</p></noscript>
+  </div>
+</section>
+
+<section aria-labelledby="projects-heading" class="section featured-projects" id="projects">
+<div class="section-head"><span class="section-num">02</span><h2 id="projects-heading">Selected Research</h2></div>
+<p class="portfolio-lead">Two public research contributions, from stochastic combinatorial optimization to sequential control.</p><ol class="projects-list research-features">
+<li class="project-row project-featured-row research-feature" id="research-sqep" data-ak-link-label="Stochastic Queens Elimination"><figure class="research-feature-art"><svg viewBox="0 0 280 190" role="img" aria-label="Conceptual chessboard state connected to a branching decision tree" xmlns="http://www.w3.org/2000/svg">
+<g><rect x="15" y="35" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="33" y="35" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="51" y="35" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="69" y="35" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="87" y="35" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="105" y="35" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="15" y="53" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="33" y="53" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="51" y="53" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="69" y="53" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="87" y="53" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="105" y="53" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="15" y="71" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="33" y="71" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="51" y="71" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="69" y="71" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="87" y="71" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="105" y="71" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="15" y="89" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="33" y="89" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="51" y="89" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="69" y="89" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="87" y="89" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="105" y="89" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="15" y="107" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="33" y="107" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="51" y="107" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="69" y="107" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="87" y="107" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="105" y="107" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="15" y="125" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="33" y="125" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="51" y="125" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="69" y="125" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="87" y="125" width="18" height="18" fill="var(--accent)" fill-opacity="0.15"/><rect x="105" y="125" width="18" height="18" fill="var(--accent)" fill-opacity="0.025"/><rect x="15" y="35" width="108" height="108" fill="none" stroke="var(--accent-line)"/><g transform="translate(24 62)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g><g transform="translate(60 44)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g><g transform="translate(60 98)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g><g transform="translate(96 116)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g><g transform="translate(114 80)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g><g stroke="var(--royal-gold)" stroke-width="1.5" stroke-dasharray="3 3" fill="none"><path d="M60 44 V98 M60 98 L96 116 M60 98 H114"/></g></g>
+<g fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M135 89 H152 M146 83 L152 89 L146 95"/><path d="M172 89 L204 55 M172 89 L204 124 M204 55 L247 34 M204 55 L247 69 M204 124 L247 108 M204 124 L247 145"/></g>
+<g fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.5"><circle cx="172" cy="89" r="5"/><circle cx="204" cy="55" r="5"/><circle cx="204" cy="124" r="5"/><circle cx="247" cy="34" r="4"/><circle cx="247" cy="69" r="4"/><circle cx="247" cy="108" r="4"/><circle cx="247" cy="145" r="4"/></g><circle cx="204" cy="55" r="3" fill="var(--royal-gold)"/><g fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10" text-anchor="middle"><text x="69" y="164">Board state</text><text x="210" y="164">Adaptive policy</text></g></svg><figcaption>Board states and adaptive decisions · schematic</figcaption></figure><div class="research-feature-body">
 <div class="project-row-head"><span class="project-title">Stochastic Queens Elimination (SQEP)</span><span class="project-year">2026</span></div>
-<p class="project-desc-text">A finite-horizon MDP for a stochastic elimination variant of <em>n</em>-queens, with Adaptive Coverage Greedy, a worst-case approximation guarantee, and an exact MIP for the deterministic case.</p>
+<p class="research-question">How can adaptive policies solve stochastic elimination problems with mathematical guarantees?</p><p class="project-desc-text">A finite-horizon MDP for a stochastic elimination variant of <em>n</em>-queens, studying adaptive policies, approximation guarantees and exact optimization in the deterministic case.</p>
 <div class="project-tags"><span>Markov Decision Processes</span><span>Combinatorial Optimization</span><span>Approximation Guarantees</span></div>
 <div class="project-links">
 <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7091398" rel="noopener" target="_blank"><i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i> Paper</a>
@@ -116,30 +137,22 @@
 <a href="blog/posts/sqep-interactive.html"><i aria-hidden="true" class="fas fa-shuffle"></i> Interactive</a>
 <a href="blog/posts/sqep.html"><i aria-hidden="true" class="fas fa-file-lines"></i> Note</a>
 </div>
-</li>
-<li class="project-row project-featured-row">
+</div></li>
+<li class="project-row project-featured-row research-feature" id="research-rl" data-ak-link-label="Deep RL for Perishable Pricing &amp; Inventory Control"><figure class="research-feature-art"><svg viewBox="0 0 280 190" role="img" aria-label="Conceptual reinforcement learning feedback loop for pricing and inventory control" xmlns="http://www.w3.org/2000/svg"><g fill="var(--bg-elevated)" stroke="var(--accent-line)" stroke-width="1.2"><rect x="18" y="26" width="104" height="55" rx="6"/><rect x="158" y="26" width="104" height="55" rx="6"/><rect x="158" y="112" width="104" height="55" rx="6"/><rect x="18" y="112" width="104" height="55" rx="6"/></g><g stroke="var(--accent)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M122 53.5 H158 M151 48 L158 53.5 L151 59"/><path d="M210 81 V112 M205 105 L210 112 L215 105"/><path d="M158 139.5 H122 M129 134 L122 139.5 L129 145"/><path d="M70 112 V81 M65 88 L70 81 L75 88"/></g><g fill="var(--text-primary)" font-size="13" font-family="var(--font-body)" font-weight="500" text-anchor="middle"><text x="70" y="48">State</text><text x="210" y="48">Policy</text><text x="210" y="134">System</text><text x="70" y="134">Feedback</text></g><g fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5" text-anchor="middle"><text x="70" y="65">stock / demand</text><text x="210" y="65">price / order</text><text x="210" y="151">inventory</text><text x="70" y="151">reward / state</text></g></svg><figcaption>Learning and control · schematic</figcaption></figure><div class="research-feature-body">
 <div class="project-row-head"><span class="project-title">Deep RL for Perishable Pricing &amp; Inventory Control</span><span class="project-year">2025</span></div>
-<p class="project-desc-text">A deep-reinforcement-learning approach to joint dynamic pricing and inventory control for perishable products, published in <em>Expert Systems with Applications</em>.</p>
+<p class="research-question">How can learning support joint pricing and inventory decisions for perishable products?</p><p class="project-desc-text">A deep-reinforcement-learning approach to joint dynamic pricing and inventory control for perishable products, published in <em>Expert Systems with Applications</em>.</p>
 <div class="project-tags"><span>Deep Reinforcement Learning</span><span>Dynamic Pricing</span><span>Perishable Inventory</span></div>
 <div class="project-links">
 <a href="https://doi.org/10.1016/j.eswa.2025.128570" rel="noopener" target="_blank"><i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i> Published paper</a>
 </div>
-</li>
-<li class="project-row project-featured-row">
-<div class="project-row-head"><span class="project-title">OR Visualizations</span><span class="project-year">2026</span></div>
-<p class="project-desc-text">A three-part, from-scratch visualization series on genetic algorithms, ant colony optimization, and simulated annealing, designed to make each algorithm's search dynamics visible.</p>
-<div class="project-tags"><span>Metaheuristics</span><span>Visualization</span><span>Optimization</span></div>
-<div class="project-links">
-<a href="blog/index.html"><i aria-hidden="true" class="fas fa-book-open"></i> Read the series</a>
-<a href="https://github.com/akavosi/genetic-algorithm-evolution" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-github"></i> GA code</a>
-</div>
-</li>
+</div></li>
 </ol>
 <p class="projects-more"><a class="btn-github" href="https://github.com/akavosi" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-github"></i><span>More on GitHub</span></a></p>
 </section><section aria-labelledby="interactive-home-heading" class="section interactive-home" id="interactive-work">
-<div class="section-head"><span class="section-num">02</span><h2 id="interactive-home-heading">Interactive Research</h2></div>
-<div class="interactive-home-grid">
-<a class="interactive-home-card" href="blog/posts/max-cut-on-a-sphere.html">
+<div class="section-head"><span class="section-num">03</span><h2 id="interactive-home-heading">Research Lab</h2></div>
+<p class="portfolio-lead">Explore algorithms, change parameters where available, and observe mathematical structures in action.</p>
+<div class="interactive-home-grid lab-grid">
+<a class="interactive-home-card" id="lab-maxcut" data-ak-link-label="Max-Cut on a Sphere" href="blog/posts/max-cut-on-a-sphere.html">
 <span class="interactive-home-thumb"><img alt="Max-Cut on a Sphere" loading="lazy" src="blog/assets/max-cut-on-a-sphere/mcs_hero_poster.png"/></span>
 <span class="interactive-home-kicker">Optimization Foundations</span>
 <span class="interactive-home-title">Max-Cut on a Sphere</span>
@@ -153,18 +166,22 @@
 <span class="interactive-home-desc">A real-valued genetic algorithm searches the Rastrigin function.</span>
 <span class="interactive-home-cta">Open interactive <i aria-hidden="true" class="fas fa-arrow-right"></i></span>
 </a>
-<a class="interactive-home-card" href="blog/posts/sqep-interactive.html">
-<span class="interactive-home-thumb"><img alt="Stochastic Queens Elimination board" loading="lazy" src="blog/assets/sqep/queen-hero.png"/></span>
+<a class="interactive-home-card" id="lab-sqep" data-ak-link-label="S-SQEP policy simulator" href="blog/posts/sqep-interactive.html">
+<span class="interactive-home-thumb"><svg viewBox="0 0 260 160" role="img" aria-label="Conceptual queen elimination board with a highlighted action" xmlns="http://www.w3.org/2000/svg"><g><rect x="70" y="20" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="90" y="20" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="110" y="20" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="130" y="20" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="150" y="20" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="170" y="20" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="70" y="40" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="90" y="40" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="110" y="40" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="130" y="40" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="150" y="40" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="170" y="40" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="70" y="60" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="90" y="60" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="110" y="60" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="130" y="60" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="150" y="60" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="170" y="60" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="70" y="80" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="90" y="80" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="110" y="80" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="130" y="80" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="150" y="80" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="170" y="80" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="70" y="100" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="90" y="100" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="110" y="100" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="130" y="100" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="150" y="100" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="170" y="100" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="70" y="120" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="90" y="120" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="110" y="120" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="130" y="120" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="150" y="120" width="20" height="20" fill="var(--accent)" fill-opacity="0.15"/><rect x="170" y="120" width="20" height="20" fill="var(--accent)" fill-opacity="0.025"/><rect x="70" y="20" width="120" height="120" fill="none" stroke="var(--accent-line)"/><g transform="translate(80 50)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g><g transform="translate(120 30)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g><g transform="translate(120 90)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g><g transform="translate(160 110)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g><g transform="translate(180 70)" fill="var(--accent)"><path d="M-7 -4 L-4 2 L0 -5 L4 2 L7 -4 L5 5 H-5Z"/><rect x="-5.5" y="6" width="11" height="1.7" rx=".8"/></g></g><g stroke="var(--royal-gold)" fill="none" stroke-width="1.7"><circle cx="120" cy="90" r="9.3"/><path d="M120 39 V81 M120 99 L160 110 M129 90 H180" stroke-dasharray="3 3"/></g><path d="M36 90 H57 M51 85 L57 90 L51 95" stroke="var(--accent)" stroke-width="1.5" fill="none"/><circle cx="36" cy="90" r="3" fill="var(--accent)"/><text x="209" y="89" fill="var(--text-muted)" font-size="10" font-family="var(--font-mono)">action</text></svg></span>
 <span class="interactive-home-kicker">SQEP</span>
 <span class="interactive-home-title">S-SQEP policy simulator</span>
 <span class="interactive-home-desc">Step through three policies on the same board and compare their cumulative cost with the exact optimal value.</span>
 <span class="interactive-home-cta">Open interactive <i aria-hidden="true" class="fas fa-arrow-right"></i></span>
 </a>
+
+<a class="interactive-home-card" href="blog/posts/simulated-annealing.html"><span class="interactive-home-thumb"><img alt="Simulated Annealing illustration" loading="lazy" src="blog/assets/simulated-annealing/sa_landscape_3d_hero.png"/></span><span class="interactive-home-kicker">Probabilistic Search</span><span class="interactive-home-title">Simulated Annealing</span><span class="interactive-home-desc">Observe a cooling search on a deceptive energy landscape.</span><span class="interactive-home-cta">Explore visualization <i aria-hidden="true" class="fas fa-arrow-right"></i></span></a>
+<a class="interactive-home-card" href="blog/posts/ant-colony-optimization.html"><span class="interactive-home-thumb"><img alt="Ant Colony Optimization illustration" loading="lazy" src="blog/assets/ant-colony-optimization/aco_pheromone_3d_hero.png"/></span><span class="interactive-home-kicker">Swarm Intelligence</span><span class="interactive-home-title">Ant Colony Optimization</span><span class="interactive-home-desc">Explore how pheromone trails guide combinatorial search.</span><span class="interactive-home-cta">Explore visualization <i aria-hidden="true" class="fas fa-arrow-right"></i></span></a>
+<a class="interactive-home-card" id="lab-inventory" data-ak-link-label="Perishable Inventory: Age-Tracked Dynamics" href="blog/posts/perishable-inventory-age-tracked.html"><span class="interactive-home-thumb"><img alt="Perishable Inventory: Age-Tracked Dynamics illustration" loading="lazy" src="blog/assets/perishable-inventory/age_surface_3d_hero.png"/></span><span class="interactive-home-kicker">Sequential Decisions</span><span class="interactive-home-title">Perishable Inventory: Age-Tracked Dynamics</span><span class="interactive-home-desc">Explore age-dependent inventory dynamics through visualization.</span><span class="interactive-home-cta">Explore visualization <i aria-hidden="true" class="fas fa-arrow-right"></i></span></a>
 </div>
-<p class="interactive-home-more"><a href="blog/index.html">See all notes →</a></p>
+<div class="lab-series"><div><strong>OR Visualizations</strong><p>A three-part, from-scratch series on genetic algorithms, ant colony optimization and simulated annealing.</p></div><div class="project-links"><a href="blog/index.html">Browse all notes →</a><a href="https://github.com/akavosi/genetic-algorithm-evolution" rel="noopener" target="_blank">GA source code ↗</a></div></div>
 </section><section aria-labelledby="publications-heading" class="section" id="publications">
 <div class="section-head">
-<span class="section-num">03</span>
+<span class="section-num">04</span>
 <h2 id="publications-heading">Selected Publications &amp; Preprints</h2>
 </div>
 <p class="scholar-note">
@@ -224,102 +241,16 @@
 </div>
 </li>
 </ol>
-<div id="working-papers"><h3 class="subsection-title">Working papers</h3><p class="working-papers-note">Selected manuscripts currently under review or submitted.</p><ol class="pub-list working-papers-list"><li class="pub-item">
-<div class="pub-year">—</div>
-<div class="pub-body">
-<div class="pub-title">
-                Coordinating pricing and replenishment in a blood supply chain with deep reinforcement learning
-              </div>
-<div class="pub-authors">
-<strong>Kavoosi, A.</strong>, Tavakkoli-Moghaddam, R., Ziari, M., &amp; Azaron, A.
-              </div>
-<span class="status-badge is-review">Under Review</span>
-</div>
-</li><li class="pub-item">
-<div class="pub-year">—</div>
-<div class="pub-body">
-<div class="pub-title">
-                Disruption-resilient blood supply chain by a structural causal graph dynamics and
-                decentralized reinforcement learning approach
-              </div>
-<div class="pub-authors">
-<strong>Kavoosi, A.</strong>, Tavakkoli-Moghaddam, R.
-              </div>
-<span class="status-badge is-review">Under Review</span>
-</div>
-</li><li class="pub-item">
-<div class="pub-year">—</div>
-<div class="pub-body">
-<div class="pub-title">
-                Cross-Entropy Neural Networks for Mixed Strategies in a Finite-Horizon Supplier–Retailer
-                Inventory Duopoly with Lead Times and Rationing
-              </div>
-<div class="pub-authors">
-<strong>Kavoosi, A.</strong>, Tavakkoli-Moghaddam, R., Dolgui, A.
-              </div>
-<span class="status-badge is-submitted">Submitted</span>
-</div>
-</li><li class="pub-item">
-<div class="pub-year">—</div>
-<div class="pub-body">
-<div class="pub-title">
-                Online Learning of Neural Ordinary Differential Equations for Dynamic Inventory Control
-                Under Non-Stationary Demand
-              </div>
-<div class="pub-authors">
-<strong>Kavoosi, A.</strong>, Tavakkoli-Moghaddam, R.
-              </div>
-<span class="status-badge is-submitted">Submitted</span>
-</div>
-</li></ol></div>
-<h3 class="subsection-title" id="talks">Talks &amp; Presentations</h3>
-<ol class="pub-list">
-<li class="pub-item">
-<div class="pub-year">2025</div>
-<div class="pub-body">
-<div class="pub-title">MDP Seminar, University of Tehran</div>
-<div class="pub-venue">I attended an invited seminar delivered by Dr. Jamili, which provided an exploration of Markov Decision Processes, foundational reinforcement learning literature, the Bellman optimality equation, and classical applications.</div>
-<div class="pub-links">
-<span class="status-badge is-published">Feb 2025</span>
-<a class="doi-link" href="blog/files/MDP_01.pdf" rel="noopener" target="_blank">
-<i aria-hidden="true" class="fas fa-file-lines"></i>
-<span>View slides</span>
-</a>
-<a class="doi-link" href="blog/posts/mdp.html">
-<i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i>
-<span>Read the post</span>
-</a>
-</div>
-</div>
-</li>
-<li class="pub-item">
-<div class="pub-year">2024</div>
-<div class="pub-body">
-<div class="pub-title">
-                2nd Conference on Future Directions for Industrial Engineers, Postgraduate Studies
-              </div>
-<div class="pub-venue">
-                Invited talk for the University of Tehran Industrial Engineering Scientific Associate
-                (UTIESA). Presented in Farsi.
-              </div>
-<div class="pub-links">
-<span class="status-badge is-published">May 2024</span>
-<a class="doi-link" href="blog/files/UTIESA_2024_Kavoosi.pdf" rel="noopener" target="_blank">
-<i aria-hidden="true" class="fas fa-file-lines"></i>
-<span>View slides (Farsi)</span>
-</a>
-</div>
-</div>
-</li>
-</ol>
+
+
 </section><section aria-labelledby="notebook-heading" class="section notebook-teaser" id="notebook">
-<div class="section-head"><span class="section-num">04</span><h2 id="notebook-heading">From the Notebook</h2><a class="notebook-all-link section-head-link" href="blog/index.html">All notes →</a></div>
-<div class="notebook-grid notebook-grid-three">
-<a class="notebook-card" href="blog/posts/sqep-counterexample.html">
+<div class="section-head"><span class="section-num">05</span><h2 id="notebook-heading">From the Notebook</h2><a class="notebook-all-link section-head-link" href="blog/index.html">All notes →</a></div>
+<div class="notebook-grid notebook-editorial">
+<a class="notebook-card notebook-lead" id="note-greedy" data-ak-link-label="An Interactive Counterexample to Greedy-Degree" href="blog/posts/sqep-counterexample.html"><span class="notebook-lead-art"><img src="blog/assets/sqep/counterexample.png" alt="Four-queen counterexample diagram" loading="lazy"/></span><div class="notebook-lead-body">
 <span class="notebook-card-meta">Interactive note · Sep 2026 · SQEP</span>
-<span class="notebook-card-title">An interactive counterexample to greedy-degree</span>
+<span class="notebook-card-title">An Interactive Counterexample to Greedy-Degree</span>
 <p class="notebook-card-desc">Two queens tie for the highest degree on a four-queen board, yet activating one is exactly optimal while the other never fully recovers.</p>
-<span class="notebook-card-read">Read <i aria-hidden="true" class="fas fa-arrow-right"></i></span>
+<span class="notebook-card-read">Read <i aria-hidden="true" class="fas fa-arrow-right"></i></span></div>
 </a>
 <a class="notebook-card" href="blog/posts/simulated-annealing.html">
 <span class="notebook-card-meta">Technical note · Aug 2026 · OR Visualizations</span>
@@ -335,7 +266,7 @@
 </a>
 </div>
 </section><section aria-labelledby="background-heading" class="section" id="background">
-<div class="section-head"><span class="section-num">05</span><h2 id="background-heading">Background</h2></div>
+<div class="section-head"><span class="section-num">06</span><h2 id="background-heading">Academic Journey</h2></div>
 <div class="background-intro">
 <a class="background-cv-link" href="cv.pdf" rel="noopener" target="_blank"><i aria-hidden="true" class="fas fa-file-lines"></i><span>Full CV (PDF) ↗</span></a>
 </div>
@@ -357,9 +288,45 @@
 <article class="award-card"><div class="award-title"><i aria-hidden="true" class="fas fa-award award-icon"></i>Top 1% among 150,000+ candidates, Nationwide University Entrance Exam (Konkour), Mathematics and Physics</div><div class="award-meta">Iran · 2019</div></article>
 </div>
 </div>
+<div class="background-block" id="talks"><h3 class="subsection-title">Invited Talk</h3><ol class="pub-list"><li class="pub-item">
+<div class="pub-year">2024</div>
+<div class="pub-body">
+<div class="pub-title">
+                2nd Conference on Future Directions for Industrial Engineers, Postgraduate Studies
+              </div>
+<div class="pub-venue">
+                Invited talk for the University of Tehran Industrial Engineering Scientific Associate
+                (UTIESA). Presented in Farsi.
+              </div>
+<div class="pub-links">
+<span class="status-badge is-published">May 2024</span>
+<a class="doi-link" href="blog/files/UTIESA_2024_Kavoosi.pdf" rel="noopener" target="_blank">
+<i aria-hidden="true" class="fas fa-file-lines"></i>
+<span>View slides (Farsi)</span>
+</a>
+</div>
+</div>
+</li></ol><h3 class="subsection-title">Seminar Attended</h3><ol class="pub-list"><li class="pub-item">
+<div class="pub-year">2025</div>
+<div class="pub-body">
+<div class="pub-title">MDP Seminar, University of Tehran</div>
+<div class="pub-venue">I attended an invited seminar delivered by Dr. Jamili, which provided an exploration of Markov Decision Processes, foundational reinforcement learning literature, the Bellman optimality equation, and classical applications.</div>
+<div class="pub-links">
+<span class="status-badge is-preprint">Feb 2025</span>
+<a class="doi-link" href="blog/files/MDP_01.pdf" rel="noopener" target="_blank">
+<i aria-hidden="true" class="fas fa-file-lines"></i>
+<span>View slides</span>
+</a>
+<a class="doi-link" href="blog/posts/mdp.html">
+<i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i>
+<span>Read the post</span>
+</a>
+</div>
+</div>
+</li></ol></div>
 </section><section class="section" id="contact">
 <div class="section-head">
-<span class="section-num">06</span>
+<span class="section-num">07</span>
 <h2>Contact</h2>
 </div>
 <p>
@@ -368,6 +335,7 @@
           I welcome research-related inquiries and collaboration opportunities in operations research,
           machine learning, and supply chain optimization.
         </p>
+<div class="contact-actions"><a class="hero-action is-primary" href="mailto:alireza.kavoosi@ut.ac.ir">Email me ↗</a><a class="hero-action" href="https://scholar.google.com/citations?hl=en&amp;user=gIBr2zQAAAAJ" rel="noopener" target="_blank">Google Scholar ↗</a><a class="hero-action" href="https://github.com/akavosi" rel="noopener" target="_blank">GitHub ↗</a></div>
 </section></div>
 <footer class="site-footer">
 <span>© <span id="year"></span> Artin (Alireza) Kavoosi</span>
@@ -381,5 +349,6 @@
   </script>
 <script defer="" src="home.js"></script>
 <script src="themes.js" defer></script>
+<script src="homepage-research.js" defer></script>
 </body>
 </html>
