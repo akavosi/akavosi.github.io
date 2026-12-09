@@ -18,7 +18,13 @@ var NOTE_TAG_LABELS = {
   "ant-colony-optimization": "Ant Colony Optimization",
   "genetic-algorithms": "Genetic Algorithms",
   "average-reward": "Average Reward",
-  "seminar": "Seminar"
+  "seminar": "Seminar",
+  "perishable-inventory": "Perishable Inventory",
+  "stochastic-programming": "Stochastic Programming",
+  "semidefinite-programming": "Semidefinite Programming",
+  "approximation-algorithms": "Approximation Algorithms",
+  "greedy-algorithms": "Greedy Algorithms",
+  "simulation": "Simulation"
 };
 
 // Archive: search, tag filtering, live stats, and "random note". Scoped to
